@@ -9,10 +9,9 @@ Lecture-note-html-skill/
 ├── SKILL.md                  # Agent Skill 主指令与触发定义
 ├── README.md                 # 项目说明与上游致谢
 ├── LICENSE                   # MIT 开源许可证
-├── references/
-│   └── design-spec.md        # 完整 CSS 变量、字形栈、组件规范与响应式说明
-└── assets/
-    └── template.html         # 开箱即用的自包含 HTML 启动模板（含 KaTeX / Tufte 边注 / 目录）
+├── design-spec.md            # 完整 CSS 变量、字形栈、双模式组件与内联 SVG 规范
+├── template.html             # 完整讲义版 HTML 启动模板（含封面 / 时间线 / 自测题）
+└── template-concise.html     # 精简笔记版 HTML 启动模板（含逐级缩进 / 轻量标注 / 内联 SVG）
 ```
 
 ## 核心特性
@@ -20,7 +19,8 @@ Lecture-note-html-skill/
 - **四色等权淡彩系统**：完整沿用 `soft-palette`（纸白 `#FDFDFB`、蓝结论 `#33609B`、青绿定义 `#20705F`、琥珀例题 `#8F6218`、紫易错 `#6350A8`）与 9% 纸白混色框底，对纸白对比度保持在 `5.25 ~ 6.36`（极差 `1.11 <= 1.2`）。
 - **正文优先的视觉克制**：每最小小节编号框 `<= 2`、全篇「方框 : 正文」理想 `<= 1 : 8`；直觉块无底色、易错点行内紫色不加框、证明段无框配行末 QED 蓝方块。
 - **Tufte 右栏边注**：桌面端自动推入右侧边注栏并与锚点行对齐、内置防碰撞下移；移动端自动折叠为行内可点击标记。
-- **网页原生阅读增强**：左侧粘性目录与滚动高亮、交叉引用锚点跳转、圆点虚线速览时间线、KaTeX 数学公式防溢出、`<details>` 原生可折叠自测题答案与打印样式表。
+- **双模式支持（讲义 + 精简笔记）**：`template.html` 面向完整课程讲义；`template-concise.html`（`body.mode-concise`）面向手写整理与复习提纲，内置紧凑页眉、多级竖线缩进大纲（`.outline` / `1°` / `1'` / `⇒`）、行尾/星标/双栏标注（`.anno` / `.star-note` / `.tag` / `.split-note`）与绑定 `soft-palette` 的内联 SVG 配图系统（`.svg-figure`）。
+- **网页原生阅读增强**：左侧粘性目录支持桌面端收起与悬停展开、滚动高亮、交叉引用锚点跳转脉冲提示、圆点虚线速览时间线、KaTeX 长公式极细滚动条与边缘渐隐防溢出、`<details>` 原生可折叠自测题答案与打印样式表。
 
 ## 快速使用
 
@@ -28,7 +28,7 @@ Lecture-note-html-skill/
 
 > 用 `lecture-note-html-skill` 规范，把这份课程讲义生成一份阅读版 HTML 笔记页面。
 
-也可以直接复制 `assets/template.html` 替换为自己的课程内容，在浏览器中打开即可阅读或打印。
+也可以直接复制 `template.html` 或 `template-concise.html` 替换为自己的课程内容，在浏览器中打开即可阅读或打印。
 
 ## 致谢（Upstream Attribution）
 

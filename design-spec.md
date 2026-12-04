@@ -8,20 +8,28 @@
 
 ```css
 :root {
-  /* 画布与正文 */
-  --bg: #FDFDFB;          /* 纸白：页面底色 */
-  --ink: #1A1A1C;         /* 近黑：正文主体（对比度 17.06） */
-  --muted: #6F7683;       /* 灰：边注、页码、时间码、次要信息（对比度 4.49） */
-  --hairline: #DBDFE6;    /* 分隔线、答案左线、书写横线、代码边框 */
-  --fillin: #8E97A3;      /* 正文填空线 */
-  --rule: #93A6C4;        /* 封面横线、一级标题下横线 */
-  --code-bg: #F6F7F9;     /* 代码块浅灰底 */
+  /* 扁平纸面层次（零阴影、侧栏与正文同色纸白） */
+  --bg: #FDFDFB;                    /* 整页与侧栏统一道林纸白 */
+  --surface-raised: #FFFFFF;        /* 纯白控件/插图卡底 */
+  --surface-recessed: #F4F5F7;      /* 浅灰代码块/时间戳底 */
+  --surface-glass: rgba(253, 253, 251, 0.96);
+  --surface-subtle: rgba(246, 247, 249, 0.78);
+
+  /* 正文与细框线 */
+  --ink: #1A1A1C;                   /* 近黑：正文主体（对比度 17.06） */
+  --muted: #6F7683;                 /* 灰：边注、页码、时间码、次要信息（对比度 4.49） */
+  --hairline: #E0E3E9;              /* 结构细线：分隔线、目录轴、表格线、代码边框 */
+  --border-fine: rgba(212, 218, 227, 0.85);  /* 交互组件静默 1px 细框线 */
+  --border-hover: rgba(147, 166, 196, 0.68); /* 交互组件悬停/激活 1px 灰蓝细框线 */
+  --fillin: #8E97A3;                /* 正文填空线 */
+  --rule: #93A6C4;                  /* 封面横线、一级标题下横线 */
+  --code-bg: #F5F6F8;               /* 代码块浅灰底 */
 
   /* 四色等权语义强调（对 #FDFDFB 对比度 5.25 ~ 6.36，极差 1.11 <= 1.2） */
-  --thm: #33609B;         /* 蓝 · 结论族（对比度 6.27） */
-  --def: #20705F;         /* 青绿 · 定义族（对比度 5.82） */
-  --eg: #8F6218;          /* 琥珀 · 例子族（对比度 5.25） */
-  --warn: #6350A8;        /* 紫 · 易错警示（对比度 6.36，仅行内不加框） */
+  --thm: #33609B;                   /* 蓝 · 结论族（对比度 6.27） */
+  --def: #20705F;                   /* 青绿 · 定义族（对比度 5.82） */
+  --eg: #8F6218;                    /* 琥珀 · 例子族（对比度 5.25） */
+  --warn: #6350A8;                  /* 紫 · 易错警示（对比度 6.36，仅行内不加框） */
 
   /* 9% 淡彩底色（由强调色向 --bg 混合 9%，与 handout_prelude.typ tint() 完全一致） */
   --thm-tint: #EBEFF2;
@@ -29,8 +37,16 @@
   --eg-tint: #F3EFE7;
 
   /* 时间线混合色 */
-  --timeline-body: #383A40; /* 65% ink + 35% muted */
-  --timeline-axis: #AEB3BC; /* 42% muted + 58% hairline */
+  --timeline-body: #383A40;         /* 65% ink + 35% muted */
+  --timeline-axis: #AEB3BC;         /* 42% muted + 58% hairline */
+
+  /* 滚动条与交互色 */
+  --scrollbar-thumb: #848E9E;       /* 细滚动条滑块（对 --bg 对比度 >= 3:1） */
+  --scrollbar-thumb-hover: #6F7683; /* 悬停加深（WebKit 回退使用） */
+  --scrollbar-track: transparent;   /* 透明轨道，保持纸面通透 */
+  --selection-bg: rgba(51, 96, 155, 0.16);
+  --hover-tint: rgba(51, 96, 155, 0.055);
+  --scroll-offset: 28px;            /* 锚点跳转顶距（<=1219px 顶栏出现时自动升至 68px） */
 }
 ```
 
@@ -75,11 +91,55 @@
 
 ## 3. 版心与响应式三栏布局
 
-- **宽屏桌面（`>= 1220px`）**：三列网格 `210px`（左粘性目录） + `minmax(0, 680px)`（主正文栏） + `240px`（右 Tufte 边注栏），列间距 `36px`，整体居中。
-- **中等屏幕（`960px ~ 1219px`）**：目录收为顶栏抽屉，保留主正文栏 + 右边注栏。
-- **平板与手机（`< 960px`）**：单栏流式正文，边注折叠为可点行内标记，零横向溢出。
+- **宽屏桌面（`>= 1220px`）**：主页面 `.page-shell` 始终在左缘预留侧栏槽位（`padding-left: calc(var(--toc-width) + 32px)`，`--toc-width` 默认 `240px`，`1220px ~ 1359px` 自适应收窄至 `212px`），主正文（`680px`）与右边注（`235px`）在剩余区域居中；左右留白近乎 1:1 对称，正文主体视觉重心精准落在视口中央。
+  - **原位无缝收起与悬停展开**：目录栏 `.toc-rail` 恒定顶天立地锚定在视口最左缘预留槽位中，与主画布同为纸白底色（`--bg`），无顶框、无底框、无内部横线分隔，仅以极轻 `1px` 右边线与正文区柔和过渡。点击「收起」后正文与右边注**零位移、纹丝不动**，侧栏平滑左移淡出，左缘出现 `48px` 悬停触发带与纸白扁平耳标 `.toc-edge-tab`；鼠标靠近左缘或点击/聚焦耳标时，侧栏原位通高滑入（零阴影、零顶/底框、零遮挡正文），点击「固定」后原位无缝锁定，状态持久化至 `localStorage`。
+- **中等屏幕（`960px ~ 1219px`）**：目录收为顶栏抽屉（支持点击遮罩、关闭按钮或 `Escape` 关闭，打开时锁定背景滚动），保留主正文栏 + `220px` 右边注栏（同步收窄 `--sidenote-width: 220px` / `--col-gap: 28px` 避免边注溢出），并将 `--scroll-offset` 提升至 `68px` 防止锚点跳转被顶栏遮挡。
+- **平板与手机（`< 960px` / `< 600px`）**：单栏流式正文，边注折叠为可点行内标记，双栏旁推 `.split-note` 自动退化为上下堆叠；`< 600px` 进一步收紧嵌套大纲缩进与框内边距，零横向溢出。
 
-## 4. 印刷与分享约束
+## 4. 滚动条、无障碍与微交互规范
 
-- `@media print` 自动隐藏目录与移动端顶栏，防止 `.knot` / `.timeline-item` 孤立断页。
+- **统一细滚动条与高对比度适配**：长块级公式（`.katex-display`）、代码块（`pre`）、宽表格（`.table-wrap`）与目录栏（`.toc-rail`）统一使用标准 `scrollbar-width: thin` + `scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track)`（不在 `:hover` 动态改 `scrollbar-color` 以规避 WebKit 闪烁），并在 `@supports not (scrollbar-color: auto)` 中提供 `6px` 圆角胶囊状 `::-webkit-scrollbar` 回退；同时通过 `@media (prefers-contrast: more)` 自动提升滚动条、边框与次要文本对比度。
+- **横向溢出渐隐提示**：`.katex-display`、`.table-wrap` 与 `pre` 均启用 `overscroll-behavior-x: contain` 与 `scroll-padding-inline: 2rem`，并在支持滚动驱动动画的浏览器中叠加 CSS `mask` 边缘渐隐提示（随滚动位置动态显隐）。
+- **纯净扁平视觉（零阴影）**：全站不使用任何 `box-shadow` 或拟物高光渐变，侧栏与正文保持一致的 `#FDFDFB` 纸白通透画布，仅以极轻辅助灰阶（`--surface-raised` / `--surface-recessed`）、`1px` 利落细边框与微圆角建立层次：
+  - **统一细框线 / 无框线交互组件**：所有交互控件遵循同一套极简规范——无框线（`transparent` 边框，用于「收起」与「返回顶部」）或统一 `1px solid var(--border-fine)` 细框线（用于移动端「目录」、自测题 `<summary>`、代码块「复制」与左缘耳标 `.toc-edge-tab`）；悬停统一过渡到 `1px solid var(--border-hover)` + `var(--hover-tint)` 淡蓝底，激活/展开统一过渡到 `var(--thm-tint)` + `var(--thm)`；边注圆章与移动端开关共享 `1px solid var(--border-hover)`；全局 `:focus-visible` 与锚点脉冲统一收细为 `1px`（高对比度偏好下自动加粗至 `2px`）。
+  - **淡彩块与圆章**：编号框 `.knot`、练习块 `.yourturn` 与自测题 `.selftest` 在 9% 淡彩底色基础上配同色系 14% 细描边与左侧实线（`:target` 锚点脉冲使用无阴影 `outline` 过渡）；`.svg-figure--framed` 采用纯白细边插图框；右栏边注符号 `?`/`!` 采用扁平圆章与移动端开关呼应。
+  - **浅灰信息块**：代码块 `pre`、行内 `code` 与时间线时间戳 `.timeline-time` 采用 `--surface-recessed` 纯色浅底 + `1px` `--hairline` 边框。
+- **排印与原生交互增强**：
+  - 根字号采用相对百分比（桌面 `106.25%` ≈ `17px`，移动端 `100%` ≈ `16px`）以尊重用户浏览器缩放偏好；标题启用 `text-wrap: balance`，正文与边注启用 `text-wrap: pretty`，`sub`/`sup` 归零 `line-height` 防止上下标撑歪行距。
+  - 顶部极细 `2px` 阅读进度条 `.read-progress` 由 CSS `animation-timeline: scroll(root block)` 驱动，零 JS 开销。
+  - 左侧目录支持原生 `scroll-target-group: auto`（`:is(:target-current, .is-active)`）与稳健滚动回退双轨高亮，自动同步 `aria-current="location"`，底部在长文档滚动后淡入极简「返回顶部」链接；页面顶部提供仅键盘聚焦可见的 `.skip-link`。
+  - 编号框 `.knot` 按 `--knot-accent` 语义色触发 `:target` 脉冲高亮；自测题 `details.answer` 通过 `::details-content` + `interpolate-size: allow-keywords` 平滑展开/收起；代码块 `pre` 由脚本自动挂载轻量悬停「复制」按钮；边注通过 `ResizeObserver` 与 `details` `toggle` 监听动态重排并防底端截断。
+  - 完整遵循 `@media (prefers-reduced-motion: reduce)` 动效降级与 WCAG 焦点可见性规范。
+
+## 5. 精简笔记模式与内联 SVG 规范
+
+针对手写笔记整理、公式推导提纲与复习速查表，提供精简笔记模式（`<body class="mode-concise">` 及独立启动模板 `template-concise.html`）：
+
+### 5.1 简洁头部与紧致排印
+- 使用左对齐紧凑标题区 `.note-header`（`.note-header-title` + `.note-header-meta`），替代居中封面 `.doc-cover`。
+- 正文段落取消 `2em` 首行缩进，行高微收紧至 `1.66`，标题与块级公式上下间距更紧凑，适合密集推导与快速扫读。
+
+### 5.2 逐级缩进与推导大纲
+- **嵌套大纲 `.outline`**：无默认圆点，每向下一级自动左缩进并附带极细竖向参考线（二级实线 `--hairline`，三级虚线），清晰呈现推导层级。
+- **显式层级类 `.indent-1` / `.indent-2` / `.indent-3`**：用于非列表的独立推导块缩进。
+- **步骤记号 `.step-mark`**：适配手写数学笔记常见的 `1°`/`2°`、`1'`/`2'`（`.step-mark--def` / `.step-mark--eg`）与推导箭头 `⇒`（`.step-mark--arrow`）。
+
+### 5.3 轻量标注与双栏旁推
+- **行尾轻注 `.anno`**（可选 `--thm` / `--def` / `--eg` / `--warn`）：放在公式或条件句末尾的小字括号说明（如`（波形）`、`（齐次边界）`）。
+- **星标提示 `.star-note`**（可选 `--thm` / `--warn`）：自动带 `※` 前缀的细左竖线提示块，用于关键记忆点、补充条件或边界情形。
+- **语义小标签 `.tag`**（默认青绿，可选 `--thm` / `--eg` / `--warn`）与 **柔和荧光下划线 `.hl`**（可选 `--thm` / `--def`）。
+- **左右双栏推演 `.split-note`**：左列放主推导步骤，右列 `.split-note-side` 放正交性依据、公式记忆口诀或配图，`< 960px` 自动退化为上下堆叠。
+
+### 5.4 内联 SVG 配图系统
+- 容器 `.svg-figure`（可选 `.svg-figure--framed` 细边框）内嵌响应式 `<svg viewBox="...">`，确保缩放不失真且打印友好。
+- 统一使用绑定 `soft-palette` CSS 变量的语义类，严禁硬编码色值：
+  - 坐标与辅助：`.svg-axis`、`.svg-grid`
+  - 曲线与矢量：`.svg-curve-thm`（蓝）、`.svg-curve-def`（青绿）、`.svg-curve-eg`（琥珀）、`.svg-curve-warn`（紫虚线）
+  - 区域与节点：`.svg-fill-thm`、`.svg-fill-def`、`.svg-fill-eg`、`.svg-node`（可配 `--def` / `--eg`）、`.svg-dot`
+  - 文字标注：`.svg-label`（可配 `--thm` / `--def` / `--eg` / `--warn`）、`.svg-label-muted`、`.svg-label-math`（衬线斜体数学符号）
+
+## 6. 印刷与分享约束
+
+- `@media print` 自动隐藏目录、进度条、复制按钮、悬浮触发器与移动端顶栏，取消公式/表格/代码块遮罩，设置 `h1, h2, h3 { break-after: avoid }` 与 `.knot` / `.timeline-item` / `.svg-figure` / `.split-note` / `.note` / `.star-note` / `pre` / `figure` 防孤立断页。
+- `template.html` 与 `template-concise.html` 共享完全一致的超集 CSS 与脚本，任何组件均可在双模式下无损混用。
 - 禁止使用任何商业专有字体作为首选；禁止添加霓虹色、渐变背景线、大圆角厚阴影卡片。
