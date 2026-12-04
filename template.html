@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课程知识总结 · 模板示例</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #FDFDFB;
+      --ink: #1A1A1C;
+      --muted: #6F7683;
+      --hairline: #DBDFE6;
+      --fillin: #8E97A3;
+      --rule: #93A6C4;
+      --code-bg: #F6F7F9;
+      --thm: #33609B;
+      --def: #20705F;
+      --eg: #8F6218;
+      --warn: #6350A8;
+      --thm-tint: #EBEFF2;
+      --def-tint: #E9F0ED;
+      --eg-tint: #F3EFE7;
+      --timeline-body: #383A40;
+      --timeline-axis: #AEB3BC;
+      --font-body: "STIX Two Text", "LXGW WenKai", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      --font-heading: "STIX Two Text", "LXGW WenKai", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      --font-sans: "Noto Sans", "LXGW WenKai", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, SFMono-Regular, monospace;
+      --toc-width: 210px;
+      --main-width: 680px;
+      --sidenote-width: 235px;
+      --col-gap: 36px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-size: 17px; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.72; text-align: left; }
+    .mobile-bar { display: none; position: sticky; top: 0; z-index: 40; background: rgba(253, 253, 251, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hairline); padding: 10px 18px; align-items: center; justify-content: space-between; font-family: var(--font-sans); font-size: 0.86rem; }
+    .mobile-bar-title { color: var(--thm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 12px; }
+    .toc-btn { appearance: none; background: transparent; border: 1px solid var(--hairline); border-radius: 4px; color: var(--muted); font-family: var(--font-sans); font-size: 0.82rem; padding: 4px 10px; cursor: pointer; }
+    .toc-btn:hover { color: var(--thm); border-color: var(--rule); }
+    .page-shell { max-width: calc(var(--toc-width) + var(--main-width) + var(--sidenote-width) + var(--col-gap) * 2 + 48px); margin: 0 auto; padding: 40px 24px 96px; display: grid; grid-template-columns: var(--toc-width) minmax(0, var(--main-width)) var(--sidenote-width); column-gap: var(--col-gap); align-items: start; }
+    .toc-rail { position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow-y: auto; padding-right: 12px; font-family: var(--font-sans); font-size: 0.82rem; line-height: 1.5; }
+    .toc-heading { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--hairline); }
+    .toc-list { list-style: none; margin: 0; padding: 0; }
+    .toc-list li { margin: 0; }
+    .toc-list a { display: block; padding: 4px 0 4px 10px; color: var(--muted); text-decoration: none; border-left: 1.5px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+    .toc-list a:hover { color: var(--ink); }
+    .toc-list a.is-active { color: var(--thm); border-left-color: var(--thm); font-weight: 600; }
+    .toc-list .toc-h2 a { padding-left: 20px; font-size: 0.79rem; }
+    .lecture-main { position: relative; min-width: 0; }
+    .doc-cover { text-align: center; padding: 28px 0 36px; margin-bottom: 28px; border-bottom: 1px solid var(--hairline); }
+    .cover-kicker { font-family: var(--font-heading); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+    .cover-title { font-family: var(--font-heading); font-size: clamp(1.75rem, 3.2vw, 2.25rem); font-weight: 700; letter-spacing: 0.06em; color: var(--thm); line-height: 1.3; margin: 0; border: none; padding: 0; }
+    .cover-rule { width: 32%; height: 1px; background: var(--rule); margin: 18px auto; }
+    .cover-subtitle { font-family: var(--font-sans); font-size: 1.02rem; color: var(--muted); margin: 0 0 22px; text-indent: 0; }
+    .cover-meta-footer { font-family: var(--font-sans); display: flex; flex-direction: column; gap: 3px; align-items: center; }
+    .cover-author { font-size: 0.9rem; letter-spacing: 0.03em; color: var(--ink); }
+    .cover-date { font-size: 0.8rem; letter-spacing: 0.03em; color: var(--muted); }
+    .lecture-main h1:not(.cover-title) { font-family: var(--font-heading); font-size: 1.38rem; font-weight: 700; color: var(--thm); margin: 2.3rem 0 1.05rem; padding-bottom: 0.3rem; border-bottom: 1.2px solid var(--rule); line-height: 1.4; scroll-margin-top: 24px; }
+    .lecture-main h1 .sec-num { color: var(--muted); margin-right: 0.55em; font-weight: 700; }
+    .lecture-main h2 { font-family: var(--font-heading); font-size: 1.16rem; font-weight: 700; color: var(--def); margin: 1.95rem 0 0.85rem; line-height: 1.45; scroll-margin-top: 24px; }
+    .lecture-main h3 { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: var(--thm); margin: 1.15rem 0 0.65rem; line-height: 1.45; scroll-margin-top: 24px; }
+    .lecture-main > p, .lecture-section > p { margin: 0 0 0.95em; text-indent: 2em; }
+    .lecture-main > p.no-indent, .lecture-section > p.no-indent { text-indent: 0; }
+    a { color: var(--thm); text-decoration: underline; text-decoration-color: rgba(51, 96, 155, 0.35); text-underline-offset: 2px; }
+    a:hover { text-decoration-color: var(--thm); }
+    a.xref { font-family: var(--font-sans); font-size: 0.94em; font-weight: 600; text-decoration: none; border-bottom: 1px dashed rgba(51, 96, 155, 0.45); }
+    a.xref:hover { border-bottom-style: solid; }
+    .lecture-main ul, .lecture-main ol:not(.timeline) { margin: 0 0 0.95em; padding-left: 1.5em; }
+    .lecture-main li + li { margin-top: 0.55em; }
+    .lecture-main li p { margin: 0 0 0.45em; text-indent: 0; }
+    .quoted { margin: 0 0 1.25rem; padding: 4px 0 4px 14px; border-left: 2px solid var(--hairline); color: var(--muted); font-size: 0.93rem; line-height: 1.65; }
+    .quoted p { margin: 0 0 0.3em; text-indent: 0; }
+    .quoted p:last-child { margin-bottom: 0; }
+    .timeline { list-style: none; margin: 0.85rem 0 1.35rem; padding: 0 0 0 6px; }
+    .timeline-item { position: relative; padding: 0 0 1.3rem 22px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item:not(:last-child)::before { content: ""; position: absolute; left: 0; top: 13px; bottom: -4px; width: 0; border-left: 1.5px dotted var(--timeline-axis); }
+    .timeline-item::after { content: ""; position: absolute; left: -3.5px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--bg); border: 1.2px solid var(--muted); box-shadow: 0 0 0 3px var(--bg); }
+    .timeline-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.55em; margin-bottom: 0.45rem; line-height: 1.5; }
+    .timeline-time { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); flex-shrink: 0; }
+    .timeline-title { font-family: var(--font-heading); font-size: 1.03rem; font-weight: 700; color: var(--ink); }
+    .timeline-body { margin: 0; text-indent: 0; font-size: 0.92rem; line-height: 1.62; color: var(--timeline-body); }
+    .knot { margin: 1.1rem 0; padding: 11px 16px 11px 17px; border-left: 2.5px solid var(--thm); background: var(--thm-tint); scroll-margin-top: 28px; }
+    .knot--thm { border-left-color: var(--thm); background: var(--thm-tint); }
+    .knot--def { border-left-color: var(--def); background: var(--def-tint); }
+    .knot--eg { border-left-color: var(--eg); background: var(--eg-tint); }
+    .knot p { margin: 0 0 0.65em; text-indent: 0; }
+    .knot p:last-child { margin-bottom: 0; }
+    .knot-label, .knot-dot { font-family: var(--font-sans); font-weight: 700; }
+    .knot--thm .knot-label, .knot--thm .knot-dot { color: var(--thm); }
+    .knot--def .knot-label, .knot--def .knot-dot { color: var(--def); }
+    .knot--eg .knot-label, .knot--eg .knot-dot { color: var(--eg); }
+    .knot-title { font-family: var(--font-heading); font-style: italic; color: var(--ink); }
+    .knot:target { outline: 1.5px solid var(--rule); outline-offset: 2px; }
+    .note { margin: 0.95rem 0; padding: 4px 8px 5px 14px; border-left: 1.5px solid var(--thm); font-family: var(--font-sans); font-size: 0.92rem; line-height: 1.68; color: var(--ink); }
+    .note-lead { font-weight: 700; color: var(--thm); margin-bottom: 0.45em; }
+    .note p { margin: 0 0 0.55em; text-indent: 0; }
+    .note p:last-child { margin-bottom: 0; }
+    .proof { margin: 0.75rem 0 1rem; }
+    .proof p { margin: 0 0 0.65em; text-indent: 0; }
+    .proof p:last-child { margin-bottom: 0; }
+    .proof-label { font-family: var(--font-heading); font-style: italic; color: var(--muted); margin-right: 0.4em; }
+    .qed { display: inline-block; width: 7px; height: 7px; background: var(--thm); border-radius: 1px; float: right; margin-top: 0.65em; margin-left: 0.6em; }
+    .proof::after { content: ""; display: block; clear: both; }
+    .remark { margin: 0.9rem 0; }
+    .remark p { margin: 0 0 0.55em; text-indent: 0; }
+    .remark-label { font-family: var(--font-heading); font-style: italic; color: var(--def); margin-right: 0.4em; }
+    .keypoint { margin: 0.85rem 0; color: var(--thm); text-indent: 2em; }
+    .yourturn { margin: 1rem 0; padding: 10px 15px 12px 16px; border-left: 2.2px solid var(--eg); background: var(--eg-tint); }
+    .yourturn p { margin: 0 0 0.6em; text-indent: 0; }
+    .yourturn-label { font-family: var(--font-sans); font-weight: 700; color: var(--eg); margin-right: 0.35em; }
+    .workspace-lines { margin-top: 8px; display: flex; flex-direction: column; gap: 20px; }
+    .workspace-lines span { display: block; height: 1px; background: var(--hairline); }
+    .selftest { margin: 1.35rem 0 0.35rem; padding: 10px 15px 10px 16px; border-left: 2.2px solid var(--eg); background: var(--eg-tint); }
+    .selftest p { margin: 0 0 0.5em; text-indent: 0; }
+    .selftest p:last-child { margin-bottom: 0; }
+    .selftest-label { font-family: var(--font-sans); font-weight: 700; font-size: 0.92rem; color: var(--eg); margin-right: 0.45em; }
+    details.answer { margin: 0.35rem 0 1.45rem; padding: 2px 12px 2px 15px; border-left: 1.5px solid var(--hairline); }
+    details.answer summary { font-family: var(--font-sans); font-size: 0.88rem; font-weight: 700; color: var(--muted); cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; user-select: none; }
+    details.answer summary::-webkit-details-marker { display: none; }
+    details.answer summary::before { content: "▸"; font-size: 0.78rem; transition: transform 0.15s ease; }
+    details.answer[open] summary::before { transform: rotate(90deg); }
+    details.answer summary:hover { color: var(--thm); }
+    .answer-body { margin-top: 0.5rem; }
+    .answer-body p { margin: 0 0 0.6em; text-indent: 0; }
+    .answer-body p:last-child { margin-bottom: 0; }
+    .sidenote-wrap { display: inline; }
+    .sidenote-toggle { display: none; appearance: none; border: 1px solid var(--rule); background: var(--thm-tint); color: var(--thm); font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; line-height: 1; padding: 2px 6px; border-radius: 999px; vertical-align: middle; margin: 0 2px; cursor: pointer; }
+    .sidenote { position: absolute; left: calc(100% + var(--col-gap)); width: var(--sidenote-width); font-family: var(--font-sans); font-size: 0.82rem; line-height: 1.52; color: var(--muted); text-indent: 0; font-weight: 400; }
+    .sidenote-symbol { color: var(--thm); font-weight: 700; margin-right: 0.28em; }
+    .mark-key { font-weight: 700; color: var(--def); }
+    .accent { font-weight: 700; color: var(--thm); }
+    .warn { font-weight: 700; color: var(--warn); }
+    .aside { font-size: 0.9em; color: var(--muted); }
+    .gap { font-family: var(--font-sans); font-size: 0.92em; color: var(--eg); }
+    .fillin { display: inline-block; min-width: 4.5em; height: 0.95em; vertical-align: baseline; border-bottom: 1px solid var(--fillin); margin: 0 0.2em; }
+    .ts { font-family: var(--font-mono); font-size: 0.78em; color: var(--muted); margin-left: 0.35em; }
+    hr.divider { border: none; border-top: 1px solid var(--hairline); margin: 1.15rem 0; }
+    code { font-family: var(--font-mono); font-size: 0.88em; }
+    pre { margin: 1rem 0; padding: 12px 14px; background: var(--code-bg); border: 1px solid var(--hairline); border-radius: 3px; overflow-x: auto; line-height: 1.55; }
+    pre code { font-size: 0.84rem; }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 1.05rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.55; }
+    th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--hairline); }
+    thead th { font-weight: 700; border-top: 1.2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+    figure { margin: 1.2rem 0; text-align: center; }
+    figure img { max-width: 100%; height: auto; border-radius: 2px; }
+    figcaption { margin-top: 0.45rem; font-family: var(--font-sans); font-size: 0.85rem; color: var(--muted); }
+    .katex { padding: 0.1em 0.06em; }
+    .katex-display { margin: 1.55em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+    @media (max-width: 1219px) {
+      .mobile-bar { display: flex; }
+      .page-shell { grid-template-columns: minmax(0, var(--main-width)) 220px; justify-content: center; padding-top: 24px; }
+      .toc-rail { position: fixed; top: 0; left: 0; bottom: 0; width: 260px; max-height: none; padding: 20px 18px; background: var(--bg); border-right: 1px solid var(--hairline); z-index: 50; transform: translateX(-100%); transition: transform 0.2s ease; }
+      .toc-rail.is-open { transform: translateX(0); }
+      .toc-backdrop { display: none; position: fixed; inset: 0; background: rgba(26, 26, 28, 0.22); z-index: 45; }
+      .toc-backdrop.is-open { display: block; }
+    }
+    @media (max-width: 959px) {
+      html { font-size: 16px; }
+      .page-shell { display: block; max-width: 720px; padding: 20px 18px 72px; }
+      .sidenote-toggle { display: inline-block; }
+      .sidenote { position: static; display: none; width: auto; margin: 0.55rem 0 0.75rem; padding: 6px 12px; border-left: 1.5px solid var(--hairline); background: rgba(246, 247, 249, 0.7); }
+      .sidenote.is-open { display: block; }
+    }
+    @media print {
+      .mobile-bar, .toc-rail, .toc-backdrop, .sidenote-toggle { display: none !important; }
+      body { font-size: 11pt; background: #fff; }
+      .page-shell { display: block; max-width: none; padding: 0; }
+      .knot, .timeline-item, .yourturn, .selftest { break-inside: avoid; }
+      .sidenote { position: static; display: block; width: auto; margin: 0.4em 0; padding-left: 10pt; border-left: 1pt solid var(--hairline); }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <span class="mobile-bar-title">课程知识总结</span>
+    <button class="toc-btn" type="button" id="tocToggle">目录</button>
+  </div>
+  <div class="toc-backdrop" id="tocBackdrop"></div>
+  <div class="page-shell">
+    <aside class="toc-rail" id="tocRail" aria-label="文档目录">
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list" id="tocList"></ul>
+    </aside>
+    <main class="lecture-main">
+      <header class="doc-cover">
+        <div class="cover-kicker">ZJU LECTURE NOTES</div>
+        <h1 class="cover-title">概率论与数理统计 · 第 5 讲</h1>
+        <div class="cover-rule" aria-hidden="true"></div>
+        <p class="cover-subtitle">大数定律与中心极限定理</p>
+        <div class="cover-meta-footer">
+          <span class="cover-author">课程讲义阅读版</span>
+          <span class="cover-date">2026-11-28</span>
+        </div>
+      </header>
+      <blockquote class="quoted">
+        <p><strong>来源</strong>：智云课堂 (<code>sub_id: 1988617</code>) | <strong>时长</strong>：约 <code>01:32:10</code></p>
+        <p><strong>上课时间</strong>：<code>2026-11-28</code></p>
+      </blockquote>
+      <section class="lecture-section">
+        <h1 id="sec-1"><span class="sec-num">1</span>本课速览</h1>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-head">
+              <span class="timeline-time">[00:03-00:25]</span>
+              <span class="timeline-title">切比雪夫不等式与弱大数定律</span>
+            </div>
+            <p class="timeline-body">利用方差界证明样本均值依概率收敛于期望，建立频率稳定性的理论基础。</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-head">
+              <span class="timeline-time">[00:25-00:52]</span>
+              <span class="timeline-title">林德伯格-莱维中心极限定理</span>
+            </div>
+            <p class="timeline-body">说明独立同分布随机变量标准化和的极限分布恒为标准正态分布。</p>
+          </li>
+        </ol>
+      </section>
+      <section class="lecture-section">
+        <h1 id="sec-2"><span class="sec-num">2</span>大数定律与中心极限定理</h1>
+        <h2 id="sec-2-1">2.1 依概率收敛与切比雪夫大数定律 <span class="ts">[00:08]</span></h2>
+        <p>在工程与统计推断中，我们关心样本均值随样本量增大是否稳定地逼近总体期望。为此先给出 <span class="mark-key">依概率收敛</span> 的严格定义。</p>
+        <section class="knot knot--def" id="def-1">
+          <p><span class="knot-label">Definition 1</span><span class="knot-title">（依概率收敛）</span><span class="knot-dot">.</span> 设 $\{X_n\}$ 为随机变量序列，$a$ 为常数。若对任意 $\varepsilon > 0$，均有</p>
+          $$\lim_{n \to \infty} P\bigl(\lvert X_n - a \rvert \ge \varepsilon\bigr) = 0,$$
+          <p>则称 $\{X_n\}$ 依概率收敛于 $a$，记作 $X_n \xrightarrow{P} a$。</p>
+        </section>
+        <div class="note">
+          <div class="note-lead">如何直观理解依概率收敛？</div>
+          <p>它并不要求每次抽样都绝对落在区间 $(a - \varepsilon, a + \varepsilon)$ 内，而是保证「偏离超过 $\varepsilon$」这一坏事件的发生概率随 $n$ 增大趋于零。</p>
+        </div>
+        <section class="knot knot--thm" id="thm-1">
+          <p><span class="knot-label">Theorem 1</span><span class="knot-title">（切比雪夫大数定律）</span><span class="knot-dot">.</span> 设随机变量序列 $\{X_n\}$ 两两不相关，数学期望 $E(X_i) = \mu_i$，且方差一致有界 $D(X_i) \le C$，则对任意 $\varepsilon > 0$，有 $\frac{1}{n}\sum_{i=1}^n (X_i - \mu_i) \xrightarrow{P} 0$。</p>
+        </section>
+        <div class="proof">
+          <p><span class="proof-label">Proof.</span> 令 $\bar{X}_n = \frac{1}{n}\sum_{i=1}^n X_i$，$\bar{\mu}_n = \frac{1}{n}\sum_{i=1}^n \mu_i$。因 $\{X_n\}$ 两两不相关，故 $D(\bar{X}_n) = \frac{1}{n^2}\sum_{i=1}^n D(X_i) \le \frac{C}{n}$。由切比雪夫不等式，</p>
+          $$P\bigl(\lvert \bar{X}_n - \bar{\mu}_n \rvert \ge \varepsilon\bigr) \le \frac{D(\bar{X}_n)}{\varepsilon^2} \le \frac{C}{n\varepsilon^2} \xrightarrow{n \to \infty} 0.$$
+          <p>由 <a class="xref" href="#def-1">Definition 1</a> 即得结论。<span class="qed" aria-label="证毕"></span></p>
+        </div>
+        <p>
+          对比 <a class="xref" href="#thm-1">Theorem 1</a> 可见，证明过程只用到「两两不相关」来消去交叉协方差项。<span class="warn">常见易错点：不要误以为切比雪夫大数定律要求同分布或相互独立。</span>
+          <span class="sidenote-wrap">
+            <button class="sidenote-toggle" type="button" aria-expanded="false" aria-label="查看边注">?</button>
+            <span class="sidenote"><span class="sidenote-symbol">?</span> 若方差不存在但独立同分布且期望存在，应改用哪一条大数定律？</span>
+          </span>
+        </p>
+        <p class="keypoint">期末计算题遇到「大量独立同分布随机变量之和落在某区间的概率」，优先标准化后使用中心极限定理近似。</p>
+      </section>
+      <section class="lecture-section">
+        <h1 id="sec-3"><span class="sec-num">3</span>自测题</h1>
+        <section class="selftest">
+          <p><span class="selftest-label">自测题 1</span> 若 $X_1, X_2, \dots$ 独立同分布且方差不存在，但数学期望 $E(X_1) = \mu$ 存在，样本均值 $\bar{X}_n$ 是否仍依概率收敛于 $\mu$？</p>
+        </section>
+        <details class="answer">
+          <summary>答案</summary>
+          <div class="answer-body">
+            <p>是。此时虽不能套用 <a class="xref" href="#thm-1">Theorem 1</a>，但满足辛钦大数定律的条件，样本均值仍依概率收敛于 $\mu$。</p>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
+      }
+      var tocList = document.getElementById("tocList");
+      var headings = Array.prototype.slice.call(document.querySelectorAll(".lecture-main h1:not(.cover-title), .lecture-main h2"));
+      headings.forEach(function (h, idx) {
+        if (!h.id) h.id = "sec-auto-" + idx;
+        var li = document.createElement("li");
+        li.className = h.tagName === "H2" ? "toc-h2" : "toc-h1";
+        var a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = h.textContent.replace(/\[\d{2}:\d{2}\]/g, "").trim();
+        li.appendChild(a);
+        tocList.appendChild(li);
+      });
+      var tocLinks = Array.prototype.slice.call(tocList.querySelectorAll("a"));
+      if ("IntersectionObserver" in window && headings.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              tocLinks.forEach(function (link) {
+                link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: "-10% 0px -75% 0px" });
+        headings.forEach(function (h) { observer.observe(h); });
+      }
+      var tocRail = document.getElementById("tocRail");
+      var tocToggle = document.getElementById("tocToggle");
+      var tocBackdrop = document.getElementById("tocBackdrop");
+      function closeToc() { tocRail.classList.remove("is-open"); tocBackdrop.classList.remove("is-open"); }
+      if (tocToggle) {
+        tocToggle.addEventListener("click", function () {
+          var open = !tocRail.classList.contains("is-open");
+          tocRail.classList.toggle("is-open", open);
+          tocBackdrop.classList.toggle("is-open", open);
+        });
+      }
+      if (tocBackdrop) tocBackdrop.addEventListener("click", closeToc);
+      tocLinks.forEach(function (a) { a.addEventListener("click", closeToc); });
+      var mainEl = document.querySelector(".lecture-main");
+      Array.prototype.slice.call(document.querySelectorAll(".sidenote-wrap")).forEach(function (wrap) {
+        var btn = wrap.querySelector(".sidenote-toggle");
+        var note = wrap.querySelector(".sidenote");
+        if (btn && note) {
+          btn.addEventListener("click", function () {
+            var expanded = !note.classList.contains("is-open");
+            note.classList.toggle("is-open", expanded);
+            btn.setAttribute("aria-expanded", String(expanded));
+          });
+        }
+      });
+      function layoutSidenotes() {
+        if (!mainEl) return;
+        var notes = Array.prototype.slice.call(document.querySelectorAll(".sidenote"));
+        if (window.innerWidth < 960) { notes.forEach(function (n) { n.style.top = ""; }); return; }
+        var mainRect = mainEl.getBoundingClientRect();
+        var lastBottom = 0;
+        notes.forEach(function (n) {
+          var anchorTop = n.parentElement.getBoundingClientRect().top - mainRect.top;
+          var top = Math.max(anchorTop, lastBottom);
+          n.style.top = top + "px";
+          lastBottom = top + n.offsetHeight + 14;
+        });
+      }
+      layoutSidenotes();
+      window.addEventListener("resize", layoutSidenotes);
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layoutSidenotes); }
+    });
+  </script>
+</body>
+</html>
