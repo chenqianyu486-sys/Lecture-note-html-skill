@@ -829,6 +829,7 @@
     .outline > li {
       margin: 0;
       padding: 0.24rem 0;
+      text-wrap: pretty;
     }
     .outline > li > .katex-display { margin: 0.65em 0 !important; }
     .outline .outline {
@@ -860,6 +861,8 @@
     .step-mark--arrow { color: var(--muted); font-family: var(--font-mono); min-width: 1.3em; }
 
     /* Lightweight annotations, star callouts, semantic tags & split notes */
+    .nowrap { display: inline-block; white-space: nowrap; }
+    .line-break { display: block; margin-top: 0.28em; }
     .anno {
       display: inline;
       margin-left: 0.45em;
@@ -868,6 +871,7 @@
       color: var(--muted);
       font-weight: 400;
     }
+    .anno--block { display: block; margin-left: 0; margin-top: 0.22em; }
     .anno--thm { color: var(--thm); }
     .anno--def { color: var(--def); }
     .anno--eg { color: var(--eg); }
@@ -882,6 +886,7 @@
       font-size: 0.88rem;
       line-height: 1.58;
       color: var(--timeline-body);
+      text-wrap: pretty;
     }
     .star-note::before {
       content: "※ ";
@@ -931,6 +936,7 @@
       font-size: 0.85rem;
       line-height: 1.58;
       color: var(--muted);
+      text-wrap: pretty;
     }
     .split-note-side p { margin: 0 0 0.4em; text-indent: 0; }
     .split-note-side p:last-child { margin-bottom: 0; }
@@ -1323,8 +1329,8 @@
           </div>
           <div class="split-note-side">
             <p><strong class="accent">※ 正交投影求系数</strong>：两边同乘 $\sin\frac{m\pi x}{l}$ 并在 $[0,l]$ 上积分。</p>
-            <p>固有函数族满足 $\int_0^l \varphi_k(x)\varphi_j(x)\,\mathrm{d}x = \begin{cases} 0, & k \ne j \\ l/2, & k = j \end{cases}$。</p>
-            <p>记忆口诀：展开系数 $= \dfrac{\langle f, e \rangle}{\langle e, e \rangle}$，分母取区间长度一半（$\sin/\cos$）或全长（常数 $1$）。</p>
+            <p>固有函数族正交性：<br>$\int_0^l \varphi_k(x)\varphi_j(x)\,\mathrm{d}x = \begin{cases} 0, & k \ne j \\ l/2, & k = j \end{cases}$</p>
+            <p>记忆口诀：展开系数 $= \dfrac{\langle f, e \rangle}{\langle e, e \rangle}$，<br>分母取区间一半（$\sin/\cos$）或全长（常数 $1$）。</p>
           </div>
         </div>
       </section>
@@ -1333,13 +1339,19 @@
         <h1 id="sec-variants">典型变体</h1>
         <h2 id="sec-heat"><span class="tag tag--eg">变体 1</span>一维热传导方程</h2>
         <ul class="outline">
-          <li>$u_t = a^2 u_{xx}\;(0 &lt; x &lt; l,\; t &gt; 0)$，$u|_{x=0} = u_x|_{x=l} = 0$，$u|_{t=0} = \varphi(x)$</li>
+          <li>
+            方程与定解条件：$u_t = a^2 u_{xx}\;(0 &lt; x &lt; l,\; t &gt; 0)$
+            <span class="line-break">边界 $u|_{x=0} = u_x|_{x=l} = 0$，初值 $u|_{t=0} = \varphi(x)$</span>
+          </li>
           <li>
             分离得 $\frac{T'}{a^2 T} = \frac{X''}{X} = -\lambda$：
             <ul class="outline">
-              <li>$X'' + \lambda X = 0$ <span class="step-mark step-mark--arrow">⇒</span> $\lambda_n = \left[\frac{(2n+1)\pi}{2l}\right]^2,\; X_n(x) = \sin\frac{(2n+1)\pi x}{2l}\;(n=0,1,2,\dots)$</li>
+              <li>$X'' + \lambda X = 0$ <span class="step-mark step-mark--arrow">⇒</span> $\lambda_n = \left[\frac{(2n+1)\pi}{2l}\right]^2,\; X_n(x) = \sin\frac{(2n+1)\pi x}{2l}$ <span class="anno nowrap">$(n=0,1,2,\dots)$</span></li>
               <li>$T' + \lambda a^2 T = 0$ <span class="step-mark step-mark--arrow">⇒</span> $T_n(t) = A_n e^{-\lambda_n a^2 t}$</li>
-              <li>叠加：$u(x,t) = \sum_{n=0}^{\infty} A_n e^{-\lambda_n a^2 t}\sin\frac{(2n+1)\pi x}{2l}$，$A_n = \frac{2}{l}\int_0^l \varphi(x)\sin\frac{(2n+1)\pi x}{2l}\,\mathrm{d}x$</li>
+              <li>
+                叠加：$u(x,t) = \sum_{n=0}^{\infty} A_n e^{-\lambda_n a^2 t}\sin\frac{(2n+1)\pi x}{2l}$
+                <span class="line-break">系数：$A_n = \dfrac{2}{l}\int_0^l \varphi(x)\sin\frac{(2n+1)\pi x}{2l}\,\mathrm{d}x$</span>
+              </li>
             </ul>
           </li>
         </ul>
@@ -1348,8 +1360,14 @@
         <div class="split-note">
           <div>
             <ul class="outline">
-              <li>极坐标：$r\dfrac{\partial}{\partial r}\!\left(r\dfrac{\partial u}{\partial r}\right) + \dfrac{\partial^2 u}{\partial \theta^2} = 0$ <span class="anno">$(0 &lt; r &lt; a)$</span></li>
-              <li>边界：$u|_{r=a}=\varphi(\theta)$，周期性 $u(r,\theta)=u(r,\theta+2\pi)$，有界 $|u(r,\theta)| &lt; +\infty$</li>
+              <li>
+                极坐标：$r\dfrac{\partial}{\partial r}\!\left(r\dfrac{\partial u}{\partial r}\right) + \dfrac{\partial^2 u}{\partial \theta^2} = 0$
+                <span class="anno nowrap">$(0 &lt; r &lt; a)$</span>
+              </li>
+              <li>
+                边界：$u|_{r=a}=\varphi(\theta)$
+                <span class="line-break">周期性 $u(r,\theta)=u(r,\theta+2\pi)$，有界 $|u(r,\theta)| &lt; +\infty$</span>
+              </li>
               <li>
                 设 $u(r,\theta) = R(r)H(\theta)$：
                 <ul class="outline">
@@ -1406,7 +1424,10 @@
             <ul class="outline">
               <li>构造满足原边界条件的 $w(x,t)$，令 $v(x,t) = u(x,t) - w(x,t)$</li>
               <li><span class="step-mark step-mark--eg">1°</span> 边界含 $t$：$w(x,t) = \left(1 - \frac{x}{l}\right)\nu(t) + \frac{x}{l}\mu(t)$ <span class="anno">（线性插值）</span></li>
-              <li><span class="step-mark step-mark--eg">2°</span> $f$ 与边界均不含 $t$：解稳态方程 $\begin{cases} a^2 w''(x) = -f(x) \\ w(0)=A,\; w(l)=B \end{cases}$ <span class="anno">（$v$ 同步化为齐次方程 + 齐次边界）</span></li>
+              <li>
+                <span class="step-mark step-mark--eg">2°</span> $f$ 与边界均不含 $t$：解稳态方程 $\begin{cases} a^2 w''(x) = -f(x) \\ w(0)=A,\; w(l)=B \end{cases}$
+                <span class="anno anno--block">（$v$ 同步化为齐次方程 + 齐次边界）</span>
+              </li>
             </ul>
           </li>
         </ul>

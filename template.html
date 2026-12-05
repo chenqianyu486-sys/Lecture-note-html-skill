@@ -829,6 +829,7 @@
     .outline > li {
       margin: 0;
       padding: 0.24rem 0;
+      text-wrap: pretty;
     }
     .outline > li > .katex-display { margin: 0.65em 0 !important; }
     .outline .outline {
@@ -860,6 +861,8 @@
     .step-mark--arrow { color: var(--muted); font-family: var(--font-mono); min-width: 1.3em; }
 
     /* Lightweight annotations, star callouts, semantic tags & split notes */
+    .nowrap { display: inline-block; white-space: nowrap; }
+    .line-break { display: block; margin-top: 0.28em; }
     .anno {
       display: inline;
       margin-left: 0.45em;
@@ -868,6 +871,7 @@
       color: var(--muted);
       font-weight: 400;
     }
+    .anno--block { display: block; margin-left: 0; margin-top: 0.22em; }
     .anno--thm { color: var(--thm); }
     .anno--def { color: var(--def); }
     .anno--eg { color: var(--eg); }
@@ -882,6 +886,7 @@
       font-size: 0.88rem;
       line-height: 1.58;
       color: var(--timeline-body);
+      text-wrap: pretty;
     }
     .star-note::before {
       content: "※ ";
@@ -931,6 +936,7 @@
       font-size: 0.85rem;
       line-height: 1.58;
       color: var(--muted);
+      text-wrap: pretty;
     }
     .split-note-side p { margin: 0 0 0.4em; text-indent: 0; }
     .split-note-side p:last-child { margin-bottom: 0; }
