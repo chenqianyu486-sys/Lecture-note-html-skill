@@ -91,7 +91,7 @@
 
 ## 3. 版心与响应式三栏布局
 
-- **宽屏桌面（`>= 1220px`）**：主页面 `.page-shell` 始终在左缘预留侧栏槽位（`padding-left: calc(var(--toc-width) + 32px)`，`--toc-width` 默认 `240px`，`1220px ~ 1359px` 自适应收窄至 `212px`），主正文（`680px`）与右边注（`235px`）在剩余区域居中；左右留白近乎 1:1 对称，正文主体视觉重心精准落在视口中央。
+- **宽屏桌面（`>= 1220px`）**：主页面 `.page-shell` 始终在左缘预留侧栏槽位（`padding-left: calc(var(--toc-width) + 32px)`，`--toc-width` 默认 `240px`，`1220px ~ 1359px` 自适应收窄至 `212px`），主正文（`680px`）与右边注（`235px`）在剩余区域居中；左右留白近乎 1:1 对称，正文主体视觉重心精准落在视口中央。双栏结构 `.split-note` 在不与右栏 `.sidenote` 冲突时可自动向右拓宽至边注栏右缘（`.is-wide`），充分利用横向空间。
   - **原位无缝收起与悬停展开**：目录栏 `.toc-rail` 恒定顶天立地锚定在视口最左缘预留槽位中，与主画布同为纸白底色（`--bg`），无顶框、无底框、无内部横线分隔，仅以极轻 `1px` 右边线与正文区柔和过渡。点击「收起」后正文与右边注**零位移、纹丝不动**，侧栏平滑左移淡出，左缘出现 `48px` 悬停触发带与纸白扁平耳标 `.toc-edge-tab`；鼠标靠近左缘或点击/聚焦耳标时，侧栏原位通高滑入（零阴影、零顶/底框、零遮挡正文），点击「固定」后原位无缝锁定，状态持久化至 `localStorage`。
 - **中等屏幕（`960px ~ 1219px`）**：目录收为顶栏抽屉（支持点击遮罩、关闭按钮或 `Escape` 关闭，打开时锁定背景滚动），保留主正文栏 + `220px` 右边注栏（同步收窄 `--sidenote-width: 220px` / `--col-gap: 28px` 避免边注溢出），并将 `--scroll-offset` 提升至 `68px` 防止锚点跳转被顶栏遮挡。
 - **平板与手机（`< 960px` / `< 600px`）**：单栏流式正文，边注折叠为可点行内标记，双栏旁推 `.split-note` 自动退化为上下堆叠；`< 600px` 进一步收紧嵌套大纲缩进与框内边距，零横向溢出。
@@ -126,10 +126,10 @@
 
 ### 5.3 轻量标注与双栏旁推
 - **行尾轻注 `.anno`**（可选 `--thm` / `--def` / `--eg` / `--warn` / `--block`）：放在公式或条件句末尾的小字括号说明（如`（波形）`、`（齐次边界）`）；短标注配 `.nowrap` 防止括号在行尾被拆散，较长标注或公式后直接用 `.anno--block` / `.line-break` 主动换行。
-- **主动引导换行**：标题与图注启用 `text-wrap: balance`，正文与大纲项启用 `text-wrap: pretty`；多组并列条件、长推导链或带大括号/分式的行内公式应主动按语义单元换行（`<span class="line-break">` / `<br>` / 拆分子项），避免浏览器在内容中间被动折断增大阅读负担。
+- **并列内容分行与连续推导块级化**：标题与图注启用 `text-wrap: balance`，正文与大纲项启用 `text-wrap: pretty`；并列枚举（`1°`/`2°`、`1'`/`2'`、`①`/`②`、`(1)`/`(2)`、`（1）`/`（2）`）、多组定解条件与多问例题应拆为嵌套 `<ul class="outline">` 子项或使用 `<span class="line-break">` / 独立段落分行，保证层次清晰；连续大段公式推导、多步等式链、分段函数 `\begin{cases}`、矩阵/行列式与长积分/求和优先采用独占一行块级公式 `$$...$$`（多行对齐使用 `aligned`），并在 `.outline li` / `.answer-body` / `.split-note` / `.knot` 内统一使用紧凑上下间距 `0.7em 0`。
 - **星标提示 `.star-note`**（可选 `--thm` / `--warn`）：自动带 `※` 前缀的细左竖线提示块，用于关键记忆点、补充条件或边界情形。
 - **语义小标签 `.tag`**（默认青绿，可选 `--thm` / `--eg` / `--warn`）与 **柔和荧光下划线 `.hl`**（可选 `--thm` / `--def`）。
-- **左右双栏推演 `.split-note`**：左列放主推导步骤，右列 `.split-note-side` 放正交性依据、公式记忆口诀或配图，`< 960px` 自动退化为上下堆叠。
+- **左右双栏推演 `.split-note`（无冲突自动拓宽）**：左列放主推导步骤，右列 `.split-note-side` 放正交性依据、公式记忆口诀或 `※` 旁注，子列统一设 `min-width: 0` 防溢出。桌面端（`>= 960px`）下，非嵌套于 `.knot`/`.selftest`/`details`/`.note`/`.quoted`/`table` 且自身不含 `.sidenote` 的 `.split-note` 由 `layoutSidenotes()` 检测纵向区间（含 `12px` 缓冲，最多 4 轮单调收敛，并带 `ResizeObserver` 尺寸防抖）：无边注冲突时自动附加 `.is-wide`，通过 `margin-inline-end: calc(-1 * (var(--col-gap) + var(--sidenote-width)))` 与 `grid-template-columns: minmax(0, 1fr) minmax(240px, calc(var(--sidenote-width) + 72px))`（`column-gap: var(--col-gap)`）拓宽至右边注栏右缘齐平；若存在冲突则自动退回主栏宽度；`< 960px` 自动移除 `.is-wide` 并退化为上下堆叠。
 
 ### 5.4 内联 SVG 配图系统
 - 容器 `.svg-figure`（可选 `.svg-figure--framed` 细边框）内嵌响应式 `<svg viewBox="...">`，确保缩放不失真且打印友好。
@@ -141,6 +141,6 @@
 
 ## 6. 印刷与分享约束
 
-- `@media print` 自动隐藏目录、进度条、复制按钮、悬浮触发器与移动端顶栏，取消公式/表格/代码块遮罩，设置 `h1, h2, h3 { break-after: avoid }` 与 `.knot` / `.timeline-item` / `.svg-figure` / `.split-note` / `.note` / `.star-note` / `pre` / `figure` 防孤立断页。
+- `@media print` 自动隐藏目录、进度条、复制按钮、悬浮触发器与移动端顶栏，取消公式/表格/代码块遮罩，复位 `.split-note.is-wide`（`margin-inline-end: 0` 防止印刷右缘溢出），设置 `h1, h2, h3 { break-after: avoid }` 与 `.knot` / `.timeline-item` / `.svg-figure` / `.split-note` / `.note` / `.star-note` / `pre` / `figure` 防孤立断页。
 - `template.html` 与 `template-concise.html` 共享完全一致的超集 CSS 与脚本，任何组件均可在双模式下无损混用。
 - 禁止使用任何商业专有字体作为首选；禁止添加霓虹色、渐变背景线、大圆角厚阴影卡片。
