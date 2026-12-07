@@ -107,8 +107,8 @@
 - **排印与原生交互增强**：
   - 根字号采用相对百分比（桌面 `106.25%` ≈ `17px`，移动端 `100%` ≈ `16px`）以尊重用户浏览器缩放偏好；标题启用 `text-wrap: balance`，正文与边注启用 `text-wrap: pretty`，`sub`/`sup` 归零 `line-height` 防止上下标撑歪行距。
   - 顶部极细 `2px` 阅读进度条 `.read-progress` 由 CSS `animation-timeline: scroll(root block)` 驱动，零 JS 开销。
-  - 左侧目录支持原生 `scroll-target-group: auto`（`:is(:target-current, .is-active)`）与稳健滚动回退双轨高亮，自动同步 `aria-current="location"`，底部在长文档滚动后淡入极简「返回顶部」链接；页面顶部提供仅键盘聚焦可见的 `.skip-link`。
-  - 编号框 `.knot` 按 `--knot-accent` 语义色触发 `:target` 脉冲高亮；自测题 `details.answer`（`contain: layout style`）通过 `::details-content`（`contain: layout style paint`）+ `interpolate-size: allow-keywords` 平滑展开/收起；首节之后的 `.lecture-section:not(:first-of-type)` 启用 `content-visibility: auto` + `contain-intrinsic-block-size: auto 60rem`（桌面端 `>= 960px` 通过负 `margin-inline-end` 与等宽 `padding-inline-end` 覆盖边注列并将 `.lecture-section .sidenote` 定位至 `right: 0`，避免 `contain: paint` 裁切边注或 `.split-note.is-wide`）；代码块 `pre` 由脚本自动挂载轻量悬停「复制」按钮；边注与宽双栏采用按章节分桶、读写分批的布局脚本，监听 `contentvisibilityautostatechange` 按需重排，`ResizeObserver` 仅响应宽度变化，`details` `toggle` 延迟至 `block-size` 过渡结束后更新，避免展开动画期间逐帧回流。
+  - 左侧目录采用基于缓存标题纵坐标的二分查找滚动监听（滚动热路径仅读取 `window.scrollY`，零 DOM 几何读取），统一通过 `.is-active` 与 `aria-current="location"` 同步焦点；侧栏跟随直接调整 `tocRail.scrollTop`（避免 `scrollIntoView()` 干扰正文平滑滚动），目录点击跳转通过 `scrollend`（配定时器兜底）完成锁定释放并兼容页底不可置顶章节；底部在长文档滚动后淡入极简「返回顶部」链接；页面顶部提供仅键盘聚焦可见的 `.skip-link`。
+  - 编号框 `.knot` 按 `--knot-accent` 语义色触发 `:target` 脉冲高亮；自测题 `details.answer`（`contain: layout style`）通过 `::details-content`（`contain: layout style paint`）+ `interpolate-size: allow-keywords` 平滑展开/收起；`.lecture-section` 启用 `contain: layout style` 实现章节级布局隔离（不在 `.lecture-section` 上启用 `content-visibility: auto`，避免长章节跨屏滚动时整章解跳过卡顿与标题位置跳变；桌面端 `>= 960px` 通过负 `margin-inline-end` 与等宽 `padding-inline-end` 覆盖边注列并将 `.lecture-section .sidenote` 定位至 `right: 0`）；代码块 `pre` 由脚本自动挂载轻量悬停「复制」按钮；边注与宽双栏采用按章节分桶、读写分批的布局脚本，`ResizeObserver` 仅响应宽度变化，`details` `toggle` 延迟至 `block-size` 过渡结束后更新，并同步刷新目录标题位置缓存，避免展开动画期间逐帧回流。
   - 完整遵循 `@media (prefers-reduced-motion: reduce)` 动效降级与 WCAG 焦点可见性规范。
 
 ## 5. 精简笔记模式与内联 SVG 规范
@@ -146,6 +146,6 @@
 
 ## 6. 印刷与分享约束
 
-- `@media print` 自动隐藏目录、进度条、复制按钮、悬浮触发器与移动端顶栏，取消公式/表格/代码块遮罩，还原 `.lecture-section`（`content-visibility: visible`、`contain: none`、归零右扩展外/内边距）与 `.split-note.is-wide`（`margin-inline-end: 0` 防止印刷右缘溢出），设置 `h1, h2, h3 { break-after: avoid }` 与 `.knot` / `.timeline-item` / `.svg-figure` / `.split-note` / `.note` / `.star-note` / `pre` / `figure` 防孤立断页。
+- `@media print` 自动隐藏目录、进度条、复制按钮、悬浮触发器与移动端顶栏，取消公式/表格/代码块遮罩，还原 `.lecture-section`（`contain: none`、归零右扩展外/内边距）与 `.split-note.is-wide`（`margin-inline-end: 0` 防止印刷右缘溢出），设置 `h1, h2, h3 { break-after: avoid }` 与 `.knot` / `.timeline-item` / `.svg-figure` / `.split-note` / `.note` / `.star-note` / `pre` / `figure` 防孤立断页。
 - `template.html` 与 `template-concise.html` 共享完全一致的超集 CSS 与脚本，任何组件均可在双模式下无损混用。
 - 禁止使用任何商业专有字体作为首选；禁止添加霓虹色、渐变背景线、大圆角厚阴影卡片。
