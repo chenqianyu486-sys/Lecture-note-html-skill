@@ -133,11 +133,11 @@
 
 ### 5.4 内联 SVG 配图系统（正文与右侧栏）
 - **原图保真原则**：原始笔记（手写、OneNote、PDF、课件或 Markdown）中含有配图时，转为 HTML 后**必须补全对应配图**；须结合原图视觉结构与知识点上下文使用语义化内联 `<svg>` 重绘，确保数学/物理/逻辑关系准确、比例协调、字形与配色融入整页纸白体系。
-- **放置位置与画布尺寸**：
-  - **正文主栏图** `<figure class="svg-figure svg-figure--framed">`：居中于 `680px` 主栏，适合宽幅图、多子图并排、复杂流程图、密集坐标曲线与综合受力/循环图；推荐 `viewBox` 宽度 `520–640`。
-  - **右侧栏边图** `<figure class="svg-figure svg-figure--margin svg-figure--framed">`：桌面端（`>= 960px`）自动锚定在 `235px` 右侧边注栏（`960px ~ 1219px` 为 `220px`），由按章节分桶的布局脚本通过自动插入的零高度 `.margin-anchor` 定位，与 `.sidenote` 统一按 DOM 顺序防碰撞堆叠（间距 `14px`）并触发冲突 `.split-note` 退回主栏宽度；窄屏（`< 960px`）与 `@media print` 自动回流至正文内联居中显示（`max-width: 360px` / `280pt`），不隐藏在折叠按钮后。推荐 `viewBox` 宽度 `210–260`（保持近 `1:1` 清晰字号），且须直接置于 `.lecture-section` 或顶层列表项中（严禁嵌套在 `details`、`.knot`、`.yourturn`、`.selftest`、`.note`、`.quoted`、`table` 或 `.split-note` 内；样式表对误嵌套提供静态回退）。
-  - **双栏旁推配图** `.split-note-side .svg-figure`：可将 `viewBox` 宽度 `260–320` 的中等尺寸图形放入 `.split-note-side`，与左侧推导步骤左右对照。
-- **无障碍与 ID 唯一性**：信息型 `<svg>` 须声明 `role="img"` 与准确的 `aria-label`（或子 `<title>`），配合 `<figcaption>` 标注图序与图题；同一文档内多张 SVG 的 `<defs>` 子元素（如 `<marker>`、`<clipPath>`）必须使用全页唯一 `id`（如 `fig-2-arrow-thm`）。
+- **放置位置、画布尺寸与宽高上限**（`:root` 统一通过 `--svg-*` 变量与 `.svg-figure svg { display: block; max-inline-size: 100%; max-block-size: var(--svg-fig-max-h); block-size: auto; margin-inline: auto; }` 约束，避免配图过度占空间）：
+  - **正文主栏图** `<figure class="svg-figure svg-figure--framed">`：居中于 `680px` 主栏，容器默认 `max-inline-size: min(100%, 560px)`、SVG `max-block-size: 220px`，适合宽幅图、多子图并排、复杂流程图、密集坐标曲线与综合受力/循环图（推荐 `viewBox` 宽度 `520–620`、高度 `<= 240`）；中等宽度单图（`viewBox` 宽度 `<= 420`）应附加 `.svg-figure--compact`（容器 `max-inline-size: 420px`），极少数超宽多列对照图可显式加 `.svg-figure--wide`（`100%`）。
+  - **右侧栏边图** `<figure class="svg-figure svg-figure--margin svg-figure--framed">`：桌面端（`>= 960px`）自动锚定在 `235px` 右侧边注栏（`960px ~ 1219px` 为 `220px`），由按章节分桶的布局脚本通过自动插入的零高度 `.margin-anchor` 定位，与 `.sidenote` 统一按 DOM 顺序防碰撞堆叠（间距 `14px`）并触发冲突 `.split-note` 退回主栏宽度；窄屏（`< 960px`）、误嵌套静态回退与 `@media print` 均收紧为 `max-inline-size: min(100%, 240px)` 居中回流，不隐藏在折叠按钮后；SVG 统一受 `max-block-size: 160px` 约束。推荐 `viewBox` 宽度 `210–240`、高度尽量控制在 `<= 180`（保持近 `1:1` 清晰字号且不过度拉长右栏），且须直接置于 `.lecture-section` 或顶层列表项中（严禁嵌套在 `details`、`.knot`、`.yourturn`、`.selftest`、`.note`、`.quoted`、`table` 或 `.split-note` 内）。
+  - **双栏旁推配图** `.split-note-side .svg-figure`：容器 `max-inline-size: min(100%, 260px)`、SVG `max-block-size: 155px`，可将 `viewBox` 宽度 `220–260` 的紧凑图形放入 `.split-note-side` 与左侧推导步骤对照，窄屏堆叠时亦不会横向拉伸。
+- **固有尺寸、无障碍与 ID 唯一性**：所有内联 `<svg>` 必须同时声明与 `viewBox="0 0 W H"` 一致的固有 `width="W" height="H"` 属性（防止窄画布 SVG 超过 `1:1` 拉伸并消除布局偏移），信息型 `<svg>` 须声明 `role="img"` 与准确的 `aria-label`（或子 `<title>`），配合 `<figcaption>` 标注图序与图题；同一文档内多张 SVG 的 `<defs>` 子元素（如 `<marker>`、`<clipPath>`）必须使用全页唯一 `id`（如 `fig-2-arrow-thm`）。
 - **语义配色类（严禁硬编码色值）**：
   - 坐标与辅助：`.svg-axis`、`.svg-grid`、`.svg-curve-muted`（灰虚辅助线）
   - 曲线与矢量：`.svg-curve-thm`（蓝）、`.svg-curve-def`（青绿）、`.svg-curve-eg`（琥珀）、`.svg-curve-warn`（紫虚线）

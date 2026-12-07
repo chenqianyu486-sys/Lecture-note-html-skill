@@ -87,7 +87,7 @@ description: 基于 dsh-zju-lecture-note 阅读版 PDF 模板（淡彩极简 + T
 - **精简笔记组件（`mode-concise` 及通用可用）**：
   - **逐级缩进大纲**：用嵌套 `<ul class="outline">`（或 `.indent-1`~`.indent-3`）配合 `.step-mark`（`1°`/`2°`、`1'`/`2'`、`⇒`）还原推导层级，避免为每个步骤套方框。
   - **轻量标注与双栏旁推**：行尾补充用 `.anno`（如`（波形）`、`（齐次边界）`），重点提醒用 `.star-note`（`※`），分类标记用 `.tag`，关键结论用 `.hl`；左右并排推导/旁注用 `.split-note`（桌面端 `>= 960px` 在不位于 `.knot`/`.selftest`/`details`/`.note`/`.quoted`/`table` 内且不与右栏 `.sidenote` 纵向冲突时，由布局脚本自动加 `.is-wide` 拓宽至右边注列右缘；若自身含边注或存在纵向重叠则自动退回主栏宽度）。
-  - **内联 SVG 配图（正文与右侧栏双位支持）**：凡原始笔记含配图或知识点需图形直观阐释处，均应参考原图与知识点上下文绘制 `<figure class="svg-figure">`。宽幅图、多子图、复杂流程图与密集标注图放入正文主栏（`.svg-figure.svg-figure--framed`，推荐 `viewBox` 宽度 `520–640`）；紧凑单图、函数草图、几何/围道/受力/内存小图可放入右侧边注栏（`.svg-figure.svg-figure--margin.svg-figure--framed`，桌面端 `>= 960px` 自动锚定右栏并与 `.sidenote` 防碰撞排布，窄屏与打印自动回流正文，推荐 `viewBox` 宽度 `210–260` 以保持字号清晰，且不得嵌套于 `details`/`.knot`/`.selftest`/`.note`/`.quoted`/`table`/`.split-note` 内）；亦可放入 `.split-note-side` 与左侧推导对照。统一复用 `.svg-axis` / `.svg-grid` / `.svg-curve-*` / `.svg-fill-*` / `.svg-label*` 语义类，每个 `<svg>` 带 `role="img"` 与 `aria-label`，且同页不同 SVG 的 `<defs>` 内 `id`（如 `<marker>`）须全局唯一。
+  - **内联 SVG 配图（正文与右侧栏双位支持与尺寸约束）**：凡原始笔记含配图或知识点需图形直观阐释处，均应参考原图与知识点上下文绘制 `<figure class="svg-figure">`。宽幅图、多子图、复杂流程图与密集标注图放入正文主栏（`.svg-figure.svg-figure--framed`，容器 `max-inline-size: 560px`、SVG `max-block-size: 220px`，推荐 `viewBox` 宽度 `520–620`；中等宽度单图 `<= 420` 附加 `.svg-figure--compact` 限宽 `420px`）；紧凑单图、函数草图、几何/围道/受力/内存小图可放入右侧边注栏（`.svg-figure.svg-figure--margin.svg-figure--framed`，桌面端 `>= 960px` 自动锚定右栏并与 `.sidenote` 防碰撞排布，窄屏与打印收紧至 `240px` 居中回流，SVG `max-block-size: 160px`，推荐 `viewBox` 宽度 `210–240`、高度 `<= 180`，且不得嵌套于 `details`/`.knot`/`.selftest`/`.note`/`.quoted`/`table`/`.split-note` 内）；亦可放入 `.split-note-side`（限宽 `260px`、限高 `155px`）与左侧推导对照。所有 `<svg>` 必须同时声明与 `viewBox="0 0 W H"` 一致的固有 `width="W" height="H"` 属性（防止窄画布超 1:1 拉伸）、`role="img"` 与 `aria-label`，统一复用 `.svg-axis` / `.svg-grid` / `.svg-curve-*` / `.svg-fill-*` / `.svg-label*` 语义类，且同页不同 SVG 的 `<defs>` 内 `id`（如 `<marker>`）须全局唯一。
 
 ### 3. 多页课程站点扩展（仅当用户需要多讲合集时）
 
@@ -102,7 +102,7 @@ description: 基于 dsh-zju-lecture-note 阅读版 PDF 模板（淡彩极简 + T
 - 每节编号框数量 `<= 2`，正文仍为绝对视觉主角。
 - 中文正文段落 `text-align: left` 且 `text-indent: 2em`，框内/直觉块/时间线/列表内不出现多余缩进。
 - 桌面宽屏下右栏边注与右栏边图（`.svg-figure--margin`）彼此及与正文无重叠、无冲突 `.split-note` 正常拓宽至右边注列且与右栏元素零重叠、目录栏支持收起与左侧悬停展开、窄屏下无横向滚动条溢出、长公式细滚动条美观且可完整查看不冲破容器。
-- 原始笔记中所有配图均已参考原图及知识点上下文以语义化内联 SVG 补全（无硬编码色值、同页 `<defs>` `id` 无重名、均含 `role="img"` 与 `aria-label` 及 `<figcaption>`）。
+- 原始笔记中所有配图均已参考原图及知识点上下文以语义化内联 SVG 补全（无硬编码色值、同页 `<defs>` `id` 无重名、均含与 `viewBox` 一致的 `width`/`height` 及 `role="img"`/`aria-label`/`<figcaption>`，且宽高符合分档上限不过度占空间）。
 - 所有自测题 `<details>` 可正常展开收起，所有交叉引用链接 `href="#..."` 均有对应目标 `id`。
 - 内容表达符合写作与教学约束：物理图像/直觉清晰、推导完整不跳步、关键公式单独成行且 LaTeX 规范、全程中文克制严谨，无空话套话、无口号式/教培腔修饰语及无意义转折让步句。
 
@@ -116,5 +116,5 @@ description: 基于 dsh-zju-lecture-note 阅读版 PDF 模板（淡彩极简 + T
 - **边注重叠防护**：同一段或紧邻两行有多条边注时，需由页面内置的轻量定位脚本做防碰撞下移，避免两段边注文字叠在一起。
 - **按章节隔离长文渲染**：正文各章统一放在顶层 `<section class="lecture-section">` 中，避免把 `.sidenote`、`.split-note` 或 `details.answer` 裸露在章节外或嵌套 `.lecture-section`；桌面端每个章节向右扩展覆盖边注列并通过等宽 `padding-inline-end` 保持正文宽度，既保证 `content-visibility: auto` 隔离长页 KaTeX 重绘开销，又防止边注与 `.split-note.is-wide` 被裁切。
 - **公式分隔符与 HTML 小于号转义**：在 HTML 文本中使用 KaTeX 自动渲染时，普通货币符号 `$` 需避开或使用 `<span>$`，块级 `$$` 单独成段；公式中紧贴字母的小于号（如 `0<x<l`、`0<r<a`）必须写为 `0 &lt; x &lt; l` 避免被浏览器误解析为 HTML 标签。
-- **SVG 配图与右栏边图防错**：原始笔记含配图时严禁省略；右栏边图 `.svg-figure--margin` 须直接放在 `<section class="lecture-section">` 或顶层列表项中（避开 `details`/`.knot`/`.split-note` 等容器），`viewBox` 宽度控制在 `210–260` 防止文字缩得过小；同页多张 SVG 若都使用箭头 `<marker>`，须为每张图的 `id` 加独立前缀（如 `fig1-arrow-thm`、`fig2-arrow-thm`）避免 DOM `id` 冲突。
+- **SVG 配图尺寸与右栏边图防错**：原始笔记含配图时严禁省略；每个内联 `<svg>` 必须带与 `viewBox` 一致的 `width`/`height` 属性并遵循分档宽高上限（正文 `560×220`、紧凑单图 `.svg-figure--compact` `420×220`、右栏边图 `240×160`、双栏旁推 `260×155`），防止缺省宽高导致小图被拉满栏宽或高图挤压版面；右栏边图 `.svg-figure--margin` 须直接放在 `<section class="lecture-section">` 或顶层列表项中（避开 `details`/`.knot`/`.split-note` 等容器），`viewBox` 宽度控制在 `210–240`、高度尽量 `<= 180`；同页多张 SVG 若都使用箭头 `<marker>`，须为每张图的 `id` 加独立前缀（如 `fig1-arrow-thm`、`fig2-arrow-thm`）避免 DOM `id` 冲突。
 - **避免与 KaTeX 内部类名冲突**：KaTeX 渲染 `\bar`、`\hat`、`\tilde`、`\vec` 等重音符号时会生成 `.katex .accent`，必须在样式表中通过 `.katex .accent { font-weight: inherit; color: inherit; }` 隔离，防止行内强调类 `.accent` 误将带顶标变量染蓝加粗。
