@@ -77,7 +77,7 @@ description: 基于 dsh-zju-lecture-note 阅读版 PDF 模板（淡彩极简 + T
 
 - **封面区 `.doc-cover`**：居中对称版心；依次为可选全大写 `kicker`、粗体蓝标题、`32%` 宽 `rule` 横线、副标题、作者与日期；其下可用 `.quoted` 引用块列出课程来源、时长与 ASR 复核说明。
 - **速览时间线 `.timeline`**：用于「本课速览」（`>= 2` 条），无底色无外框，左侧圆点虚线轴 + 空心圆节点，右侧等宽 `[HH:MM-HH:MM]` + 粗体板块名 + 柔和炭灰一句话要点。
-- **章节标题**：`h1` 自动或统一带灰蓝章节编号 + 蓝标题 + `rule` 细横线；`h2` 青绿粗体；`h3` 蓝粗体。切勿在正文标题里重复手写冲突编号。
+- **章节容器与标题**：正文各章须各自包裹在顶层 `<section class="lecture-section">` 内（不要嵌套，且 `.sidenote`、`.split-note`、`details.answer` 均置于所属章节内），以启用视口外 `content-visibility: auto` 渲染隔离与按章节分桶的边注布局；`h1` 自动或统一带灰蓝章节编号 + 蓝标题 + `rule` 细横线，`h2` 青绿粗体，`h3` 蓝粗体，切勿在正文标题里重复手写冲突编号。
 - **编号框 `.knot`**：按 `.knot--thm` / `.knot--def` / `.knot--eg` 分配色系，附带稳定 `id`（如 `id="thm-1"`）供正文 `<a class="xref" href="#thm-1">` 回指；例题支持「题目 / 切入点 / 关键步骤 / 易错点」分段。
 - **非框装置**：`[直觉]` 用 `.note`（紧随列表一并收入，有引导句用 `.note-lead`）；`[证明]` 用 `.proof`（斜体 `Proof.` + 块末蓝实心 QED 方块）；`[旁注]` 用 `.remark`；`> [!IMPORTANT]` 用 `.keypoint`（蓝色首行缩进段落）。
 - **边注 `.sidenote`**：桌面端自动定位到右侧边注栏并与锚点行齐平；`[边注]` 带蓝 `?`，`[边注!]` 带蓝 `!`；移动端点击行内标记或自动折叠展开。
@@ -112,5 +112,6 @@ description: 基于 dsh-zju-lecture-note 阅读版 PDF 模板（淡彩极简 + T
 - **避免滥用方框**：不要把每个小节总结、每个公式或易错点都做成带底色卡片；易错点用行内 `.warn`，重点段用 `.keypoint`，直觉用无底色 `.note`。
 - **避免商业字体硬绑定**：字体栈优先开放字体（`STIX Two Text`、`LXGW WenKai`、`Noto Serif SC`、`Noto Sans`、`JetBrains Mono`），让任何操作系统打开都保持接近 PDF 阅读版的学术观感。
 - **边注重叠防护**：同一段或紧邻两行有多条边注时，需由页面内置的轻量定位脚本做防碰撞下移，避免两段边注文字叠在一起。
+- **按章节隔离长文渲染**：正文各章统一放在顶层 `<section class="lecture-section">` 中，避免把 `.sidenote`、`.split-note` 或 `details.answer` 裸露在章节外或嵌套 `.lecture-section`；桌面端每个章节向右扩展覆盖边注列并通过等宽 `padding-inline-end` 保持正文宽度，既保证 `content-visibility: auto` 隔离长页 KaTeX 重绘开销，又防止边注与 `.split-note.is-wide` 被裁切。
 - **公式分隔符与 HTML 小于号转义**：在 HTML 文本中使用 KaTeX 自动渲染时，普通货币符号 `$` 需避开或使用 `<span>$`，块级 `$$` 单独成段；公式中紧贴字母的小于号（如 `0<x<l`、`0<r<a`）必须写为 `0 &lt; x &lt; l` 避免被浏览器误解析为 HTML 标签。
 - **避免与 KaTeX 内部类名冲突**：KaTeX 渲染 `\bar`、`\hat`、`\tilde`、`\vec` 等重音符号时会生成 `.katex .accent`，必须在样式表中通过 `.katex .accent { font-weight: inherit; color: inherit; }` 隔离，防止行内强调类 `.accent` 误将带顶标变量染蓝加粗。

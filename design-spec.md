@@ -99,7 +99,7 @@
 ## 4. 滚动条、无障碍与微交互规范
 
 - **统一细滚动条与高对比度适配**：长块级公式（`.katex-display`）、代码块（`pre`）、宽表格（`.table-wrap`）与目录栏（`.toc-rail`）统一使用标准 `scrollbar-width: thin` + `scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track)`（不在 `:hover` 动态改 `scrollbar-color` 以规避 WebKit 闪烁），并在 `@supports not (scrollbar-color: auto)` 中提供 `6px` 圆角胶囊状 `::-webkit-scrollbar` 回退；同时通过 `@media (prefers-contrast: more)` 自动提升滚动条、边框与次要文本对比度。
-- **横向溢出渐隐提示**：`.katex-display`、`.table-wrap` 与 `pre` 均启用 `overscroll-behavior-x: contain` 与 `scroll-padding-inline: 2rem`，并在支持滚动驱动动画的浏览器中叠加 CSS `mask` 边缘渐隐提示（随滚动位置动态显隐）。
+- **横向溢出渐隐提示**：`.katex-display`、`.table-wrap` 与 `pre` 均启用 `overscroll-behavior-x: contain` 与 `scroll-padding-inline: 2rem`，并在支持滚动驱动动画的浏览器中由脚本仅对实际存在横向溢出（`scrollWidth > clientWidth + 1`）的容器附加 `.has-x-overflow` 叠加 CSS `mask` 边缘渐隐提示（随滚动位置动态显隐），避免给未溢出的大量公式创建冗余遮罩层。
 - **纯净扁平视觉（零阴影）**：全站不使用任何 `box-shadow` 或拟物高光渐变，侧栏与正文保持一致的 `#FDFDFB` 纸白通透画布，仅以极轻辅助灰阶（`--surface-raised` / `--surface-recessed`）、`1px` 利落细边框与微圆角建立层次：
   - **统一细框线 / 无框线交互组件**：所有交互控件遵循同一套极简规范——无框线（`transparent` 边框，用于「收起」与「返回顶部」）或统一 `1px solid var(--border-fine)` 细框线（用于移动端「目录」、自测题 `<summary>`、代码块「复制」与左缘耳标 `.toc-edge-tab`）；悬停统一过渡到 `1px solid var(--border-hover)` + `var(--hover-tint)` 淡蓝底，激活/展开统一过渡到 `var(--thm-tint)` + `var(--thm)`；边注圆章与移动端开关共享 `1px solid var(--border-hover)`；全局 `:focus-visible` 与锚点脉冲统一收细为 `1px`（高对比度偏好下自动加粗至 `2px`）。
   - **淡彩块与圆章**：编号框 `.knot`、练习块 `.yourturn` 与自测题 `.selftest` 在 9% 淡彩底色基础上配同色系 14% 细描边与左侧实线（`:target` 锚点脉冲使用无阴影 `outline` 过渡）；`.svg-figure--framed` 采用纯白细边插图框；右栏边注符号 `?`/`!` 采用扁平圆章与移动端开关呼应。
@@ -108,7 +108,7 @@
   - 根字号采用相对百分比（桌面 `106.25%` ≈ `17px`，移动端 `100%` ≈ `16px`）以尊重用户浏览器缩放偏好；标题启用 `text-wrap: balance`，正文与边注启用 `text-wrap: pretty`，`sub`/`sup` 归零 `line-height` 防止上下标撑歪行距。
   - 顶部极细 `2px` 阅读进度条 `.read-progress` 由 CSS `animation-timeline: scroll(root block)` 驱动，零 JS 开销。
   - 左侧目录支持原生 `scroll-target-group: auto`（`:is(:target-current, .is-active)`）与稳健滚动回退双轨高亮，自动同步 `aria-current="location"`，底部在长文档滚动后淡入极简「返回顶部」链接；页面顶部提供仅键盘聚焦可见的 `.skip-link`。
-  - 编号框 `.knot` 按 `--knot-accent` 语义色触发 `:target` 脉冲高亮；自测题 `details.answer` 通过 `::details-content` + `interpolate-size: allow-keywords` 平滑展开/收起；代码块 `pre` 由脚本自动挂载轻量悬停「复制」按钮；边注通过 `ResizeObserver` 与 `details` `toggle` 监听动态重排并防底端截断。
+  - 编号框 `.knot` 按 `--knot-accent` 语义色触发 `:target` 脉冲高亮；自测题 `details.answer`（`contain: layout style`）通过 `::details-content`（`contain: layout style paint`）+ `interpolate-size: allow-keywords` 平滑展开/收起；首节之后的 `.lecture-section:not(:first-of-type)` 启用 `content-visibility: auto` + `contain-intrinsic-block-size: auto 60rem`（桌面端 `>= 960px` 通过负 `margin-inline-end` 与等宽 `padding-inline-end` 覆盖边注列并将 `.lecture-section .sidenote` 定位至 `right: 0`，避免 `contain: paint` 裁切边注或 `.split-note.is-wide`）；代码块 `pre` 由脚本自动挂载轻量悬停「复制」按钮；边注与宽双栏采用按章节分桶、读写分批的布局脚本，监听 `contentvisibilityautostatechange` 按需重排，`ResizeObserver` 仅响应宽度变化，`details` `toggle` 延迟至 `block-size` 过渡结束后更新，避免展开动画期间逐帧回流。
   - 完整遵循 `@media (prefers-reduced-motion: reduce)` 动效降级与 WCAG 焦点可见性规范。
 
 ## 5. 精简笔记模式与内联 SVG 规范
@@ -129,7 +129,7 @@
 - **并列内容分行与连续推导块级化**：标题与图注启用 `text-wrap: balance`，正文与大纲项启用 `text-wrap: pretty`；并列枚举（`1°`/`2°`、`1'`/`2'`、`①`/`②`、`(1)`/`(2)`、`（1）`/`（2）`）、多组定解条件与多问例题应拆为嵌套 `<ul class="outline">` 子项或使用 `<span class="line-break">` / 独立段落分行，保证层次清晰；连续大段公式推导、多步等式链、分段函数 `\begin{cases}`、矩阵/行列式与长积分/求和优先采用独占一行块级公式 `$$...$$`（多行对齐使用 `aligned`），并在 `.outline li` / `.answer-body` / `.split-note` / `.knot` 内统一使用紧凑上下间距 `0.7em 0`。
 - **星标提示 `.star-note`**（可选 `--thm` / `--warn`）：自动带 `※` 前缀的细左竖线提示块，用于关键记忆点、补充条件或边界情形。
 - **语义小标签 `.tag`**（默认青绿，可选 `--thm` / `--eg` / `--warn`）与 **柔和荧光下划线 `.hl`**（可选 `--thm` / `--def`）。
-- **左右双栏推演 `.split-note`（无冲突自动拓宽）**：左列放主推导步骤，右列 `.split-note-side` 放正交性依据、公式记忆口诀或 `※` 旁注，子列统一设 `min-width: 0` 防溢出。桌面端（`>= 960px`）下，非嵌套于 `.knot`/`.selftest`/`details`/`.note`/`.quoted`/`table` 且自身不含 `.sidenote` 的 `.split-note` 由 `layoutSidenotes()` 检测纵向区间（含 `12px` 缓冲，最多 4 轮单调收敛，并带 `ResizeObserver` 尺寸防抖）：无边注冲突时自动附加 `.is-wide`，通过 `margin-inline-end: calc(-1 * (var(--col-gap) + var(--sidenote-width)))` 与 `grid-template-columns: minmax(0, 1fr) minmax(240px, calc(var(--sidenote-width) + 72px))`（`column-gap: var(--col-gap)`）拓宽至右边注栏右缘齐平；若存在冲突则自动退回主栏宽度；`< 960px` 自动移除 `.is-wide` 并退化为上下堆叠。
+- **左右双栏推演 `.split-note`（无冲突自动拓宽）**：左列放主推导步骤，右列 `.split-note-side` 放正交性依据、公式记忆口诀或 `※` 旁注，子列统一设 `min-width: 0` 防溢出。桌面端（`>= 960px`）下，非嵌套于 `.knot`/`.yourturn`/`.selftest`/`details`/`.note`/`.quoted`/`table` 且自身不含 `.sidenote` 的 `.split-note` 由按章节分桶的布局脚本检测本节边注纵向区间（含 `12px` 缓冲，读写分批、最多 4 轮单调收敛，并仅在宽度变化或 `details` 过渡结束后触发重排）：无边注冲突时自动附加 `.is-wide`，通过 `margin-inline-end: calc(-1 * (var(--col-gap) + var(--sidenote-width)))` 与 `grid-template-columns: minmax(0, 1fr) minmax(240px, calc(var(--sidenote-width) + 72px))`（`column-gap: var(--col-gap)`）拓宽至右边注栏右缘齐平；若存在冲突则自动退回主栏宽度；`< 960px` 自动移除 `.is-wide` 并退化为上下堆叠。
 
 ### 5.4 内联 SVG 配图系统
 - 容器 `.svg-figure`（可选 `.svg-figure--framed` 细边框）内嵌响应式 `<svg viewBox="...">`，确保缩放不失真且打印友好。
@@ -141,6 +141,6 @@
 
 ## 6. 印刷与分享约束
 
-- `@media print` 自动隐藏目录、进度条、复制按钮、悬浮触发器与移动端顶栏，取消公式/表格/代码块遮罩，复位 `.split-note.is-wide`（`margin-inline-end: 0` 防止印刷右缘溢出），设置 `h1, h2, h3 { break-after: avoid }` 与 `.knot` / `.timeline-item` / `.svg-figure` / `.split-note` / `.note` / `.star-note` / `pre` / `figure` 防孤立断页。
+- `@media print` 自动隐藏目录、进度条、复制按钮、悬浮触发器与移动端顶栏，取消公式/表格/代码块遮罩，还原 `.lecture-section`（`content-visibility: visible`、`contain: none`、归零右扩展外/内边距）与 `.split-note.is-wide`（`margin-inline-end: 0` 防止印刷右缘溢出），设置 `h1, h2, h3 { break-after: avoid }` 与 `.knot` / `.timeline-item` / `.svg-figure` / `.split-note` / `.note` / `.star-note` / `pre` / `figure` 防孤立断页。
 - `template.html` 与 `template-concise.html` 共享完全一致的超集 CSS 与脚本，任何组件均可在双模式下无损混用。
 - 禁止使用任何商业专有字体作为首选；禁止添加霓虹色、渐变背景线、大圆角厚阴影卡片。
