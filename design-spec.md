@@ -131,12 +131,17 @@
 - **语义小标签 `.tag`**（默认青绿，可选 `--thm` / `--eg` / `--warn`）与 **柔和荧光下划线 `.hl`**（可选 `--thm` / `--def`）。
 - **左右双栏推演 `.split-note`（无冲突自动拓宽）**：左列放主推导步骤，右列 `.split-note-side` 放正交性依据、公式记忆口诀或 `※` 旁注，子列统一设 `min-width: 0` 防溢出。桌面端（`>= 960px`）下，非嵌套于 `.knot`/`.yourturn`/`.selftest`/`details`/`.note`/`.quoted`/`table` 且自身不含 `.sidenote` 的 `.split-note` 由按章节分桶的布局脚本检测本节边注纵向区间（含 `12px` 缓冲，读写分批、最多 4 轮单调收敛，并仅在宽度变化或 `details` 过渡结束后触发重排）：无边注冲突时自动附加 `.is-wide`，通过 `margin-inline-end: calc(-1 * (var(--col-gap) + var(--sidenote-width)))` 与 `grid-template-columns: minmax(0, 1fr) minmax(240px, calc(var(--sidenote-width) + 72px))`（`column-gap: var(--col-gap)`）拓宽至右边注栏右缘齐平；若存在冲突则自动退回主栏宽度；`< 960px` 自动移除 `.is-wide` 并退化为上下堆叠。
 
-### 5.4 内联 SVG 配图系统
-- 容器 `.svg-figure`（可选 `.svg-figure--framed` 细边框）内嵌响应式 `<svg viewBox="...">`，确保缩放不失真且打印友好。
-- 统一使用绑定 `soft-palette` CSS 变量的语义类，严禁硬编码色值：
-  - 坐标与辅助：`.svg-axis`、`.svg-grid`
+### 5.4 内联 SVG 配图系统（正文与右侧栏）
+- **原图保真原则**：原始笔记（手写、OneNote、PDF、课件或 Markdown）中含有配图时，转为 HTML 后**必须补全对应配图**；须结合原图视觉结构与知识点上下文使用语义化内联 `<svg>` 重绘，确保数学/物理/逻辑关系准确、比例协调、字形与配色融入整页纸白体系。
+- **放置位置与画布尺寸**：
+  - **正文主栏图** `<figure class="svg-figure svg-figure--framed">`：居中于 `680px` 主栏，适合宽幅图、多子图并排、复杂流程图、密集坐标曲线与综合受力/循环图；推荐 `viewBox` 宽度 `520–640`。
+  - **右侧栏边图** `<figure class="svg-figure svg-figure--margin svg-figure--framed">`：桌面端（`>= 960px`）自动锚定在 `235px` 右侧边注栏（`960px ~ 1219px` 为 `220px`），由按章节分桶的布局脚本通过自动插入的零高度 `.margin-anchor` 定位，与 `.sidenote` 统一按 DOM 顺序防碰撞堆叠（间距 `14px`）并触发冲突 `.split-note` 退回主栏宽度；窄屏（`< 960px`）与 `@media print` 自动回流至正文内联居中显示（`max-width: 360px` / `280pt`），不隐藏在折叠按钮后。推荐 `viewBox` 宽度 `210–260`（保持近 `1:1` 清晰字号），且须直接置于 `.lecture-section` 或顶层列表项中（严禁嵌套在 `details`、`.knot`、`.yourturn`、`.selftest`、`.note`、`.quoted`、`table` 或 `.split-note` 内；样式表对误嵌套提供静态回退）。
+  - **双栏旁推配图** `.split-note-side .svg-figure`：可将 `viewBox` 宽度 `260–320` 的中等尺寸图形放入 `.split-note-side`，与左侧推导步骤左右对照。
+- **无障碍与 ID 唯一性**：信息型 `<svg>` 须声明 `role="img"` 与准确的 `aria-label`（或子 `<title>`），配合 `<figcaption>` 标注图序与图题；同一文档内多张 SVG 的 `<defs>` 子元素（如 `<marker>`、`<clipPath>`）必须使用全页唯一 `id`（如 `fig-2-arrow-thm`）。
+- **语义配色类（严禁硬编码色值）**：
+  - 坐标与辅助：`.svg-axis`、`.svg-grid`、`.svg-curve-muted`（灰虚辅助线）
   - 曲线与矢量：`.svg-curve-thm`（蓝）、`.svg-curve-def`（青绿）、`.svg-curve-eg`（琥珀）、`.svg-curve-warn`（紫虚线）
-  - 区域与节点：`.svg-fill-thm`、`.svg-fill-def`、`.svg-fill-eg`、`.svg-node`（可配 `--def` / `--eg`）、`.svg-dot`
+  - 区域与节点：`.svg-fill-thm`、`.svg-fill-def`、`.svg-fill-eg`、`.svg-fill-warn`、`.svg-node`（可配 `--def` / `--eg`）、`.svg-dot`
   - 文字标注：`.svg-label`（可配 `--thm` / `--def` / `--eg` / `--warn`）、`.svg-label-muted`、`.svg-label-math`（衬线斜体数学符号）
 
 ## 6. 印刷与分享约束

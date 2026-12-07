@@ -27,6 +27,7 @@ description: 基于 dsh-zju-lecture-note 阅读版 PDF 模板（淡彩极简 + T
 
 - **推导深度**：讲清背后的物理图像或直觉，并给出完整、不跳步的逐层推导。
 - **公式排版**：使用规范的 LaTeX 数学排版，关键公式与连续大段公式推导（多步 `=`/`\Rightarrow`/`\iff` 推导链、`\begin{cases}` 分段函数、`\begin{pmatrix}`/`\begin{vmatrix}`/`\begin{bmatrix}` 矩阵与行列式、`\displaystyle` 长积分/求和，以及例题与解答块中的密集推演）均优先单独成行展示（块级 `$$...$$` 独占一行，多步对齐使用 `\begin{aligned}...\end{aligned}`），仅将简短变量、短条件（如 `$x > 0$`）与紧凑单式保留在行内。
+- **原始笔记配图保真**：当原始笔记（手写笔记、OneNote/PDF、课件或 Markdown）中含有配图（函数图像、几何图形、积分区域、受力/循环/波动示意图、复平面围道、指针/内存/数据结构图、流程图等）时，转为 HTML 后**必须保留并补全配图**，不得省略为纯文字。须参考原图内容与对应知识点上下文，使用语义化内联 `<svg>` 重绘（配色严格绑定 `soft-palette` CSS 类，不得硬编码色值）；图片可根据复杂度灵活放置于**正文主栏**（`.svg-figure`）或**右侧边注栏**（`.svg-figure--margin`）。
 - **教学范式**：采用「少量精简笔记作为引导」的方式，简洁、由点及面、层次清晰，以让读者真正学明白为核心。
 - **语言风格**：全程使用中文；表达简洁、克制、严谨，减轻阅读负担；禁止冗余的空话套话，禁止无意义的转折和让步句。
 - **禁止口号式与营销化用语**：严禁在封面副标题、章节标题、引导句、易错提示或边注中使用浮夸、空洞、教培口号式修饰语（如「考场秒杀技巧」「双雷区警示」「拆题神器」「新手第一大坑」「必背铁律」「保姆级」「考前兜底清单」「压轴神技」「瞪眼法」等），也禁止堆砌无信息量的元介绍文案（如「不跳步逐层推导 · X 大模块方法论」）。所有标题、标签与提示须保持学术克制，直指数学或学科内容本身（如「易错点」「多项式反解配凑法」「S-L 边界记忆规则」）。
@@ -86,7 +87,7 @@ description: 基于 dsh-zju-lecture-note 阅读版 PDF 模板（淡彩极简 + T
 - **精简笔记组件（`mode-concise` 及通用可用）**：
   - **逐级缩进大纲**：用嵌套 `<ul class="outline">`（或 `.indent-1`~`.indent-3`）配合 `.step-mark`（`1°`/`2°`、`1'`/`2'`、`⇒`）还原推导层级，避免为每个步骤套方框。
   - **轻量标注与双栏旁推**：行尾补充用 `.anno`（如`（波形）`、`（齐次边界）`），重点提醒用 `.star-note`（`※`），分类标记用 `.tag`，关键结论用 `.hl`；左右并排推导/旁注用 `.split-note`（桌面端 `>= 960px` 在不位于 `.knot`/`.selftest`/`details`/`.note`/`.quoted`/`table` 内且不与右栏 `.sidenote` 纵向冲突时，由布局脚本自动加 `.is-wide` 拓宽至右边注列右缘；若自身含边注或存在纵向重叠则自动退回主栏宽度）。
-  - **内联 SVG 图示**：几何域、波形模态、边界条件与流程图直接写 `<figure class="svg-figure"><svg viewBox="...">...</svg></figure>`，复用 `.svg-axis` / `.svg-grid` / `.svg-curve-*` / `.svg-fill-*` / `.svg-label*` 语义类，确保配色与正文字体浑然一体。
+  - **内联 SVG 配图（正文与右侧栏双位支持）**：凡原始笔记含配图或知识点需图形直观阐释处，均应参考原图与知识点上下文绘制 `<figure class="svg-figure">`。宽幅图、多子图、复杂流程图与密集标注图放入正文主栏（`.svg-figure.svg-figure--framed`，推荐 `viewBox` 宽度 `520–640`）；紧凑单图、函数草图、几何/围道/受力/内存小图可放入右侧边注栏（`.svg-figure.svg-figure--margin.svg-figure--framed`，桌面端 `>= 960px` 自动锚定右栏并与 `.sidenote` 防碰撞排布，窄屏与打印自动回流正文，推荐 `viewBox` 宽度 `210–260` 以保持字号清晰，且不得嵌套于 `details`/`.knot`/`.selftest`/`.note`/`.quoted`/`table`/`.split-note` 内）；亦可放入 `.split-note-side` 与左侧推导对照。统一复用 `.svg-axis` / `.svg-grid` / `.svg-curve-*` / `.svg-fill-*` / `.svg-label*` 语义类，每个 `<svg>` 带 `role="img"` 与 `aria-label`，且同页不同 SVG 的 `<defs>` 内 `id`（如 `<marker>`）须全局唯一。
 
 ### 3. 多页课程站点扩展（仅当用户需要多讲合集时）
 
@@ -100,7 +101,8 @@ description: 基于 dsh-zju-lecture-note 阅读版 PDF 模板（淡彩极简 + T
 - 配色完全符合 `soft-palette`，未引入额外高饱和色、渐变线、花哨卡片阴影或重边框。
 - 每节编号框数量 `<= 2`，正文仍为绝对视觉主角。
 - 中文正文段落 `text-align: left` 且 `text-indent: 2em`，框内/直觉块/时间线/列表内不出现多余缩进。
-- 桌面宽屏下右栏边注与正文无重叠、无冲突 `.split-note` 正常拓宽至右边注列且与 `.sidenote` 零重叠、目录栏支持收起与左侧悬停展开、窄屏下无横向滚动条溢出、长公式细滚动条美观且可完整查看不冲破容器。
+- 桌面宽屏下右栏边注与右栏边图（`.svg-figure--margin`）彼此及与正文无重叠、无冲突 `.split-note` 正常拓宽至右边注列且与右栏元素零重叠、目录栏支持收起与左侧悬停展开、窄屏下无横向滚动条溢出、长公式细滚动条美观且可完整查看不冲破容器。
+- 原始笔记中所有配图均已参考原图及知识点上下文以语义化内联 SVG 补全（无硬编码色值、同页 `<defs>` `id` 无重名、均含 `role="img"` 与 `aria-label` 及 `<figcaption>`）。
 - 所有自测题 `<details>` 可正常展开收起，所有交叉引用链接 `href="#..."` 均有对应目标 `id`。
 - 内容表达符合写作与教学约束：物理图像/直觉清晰、推导完整不跳步、关键公式单独成行且 LaTeX 规范、全程中文克制严谨，无空话套话、无口号式/教培腔修饰语及无意义转折让步句。
 
@@ -114,4 +116,5 @@ description: 基于 dsh-zju-lecture-note 阅读版 PDF 模板（淡彩极简 + T
 - **边注重叠防护**：同一段或紧邻两行有多条边注时，需由页面内置的轻量定位脚本做防碰撞下移，避免两段边注文字叠在一起。
 - **按章节隔离长文渲染**：正文各章统一放在顶层 `<section class="lecture-section">` 中，避免把 `.sidenote`、`.split-note` 或 `details.answer` 裸露在章节外或嵌套 `.lecture-section`；桌面端每个章节向右扩展覆盖边注列并通过等宽 `padding-inline-end` 保持正文宽度，既保证 `content-visibility: auto` 隔离长页 KaTeX 重绘开销，又防止边注与 `.split-note.is-wide` 被裁切。
 - **公式分隔符与 HTML 小于号转义**：在 HTML 文本中使用 KaTeX 自动渲染时，普通货币符号 `$` 需避开或使用 `<span>$`，块级 `$$` 单独成段；公式中紧贴字母的小于号（如 `0<x<l`、`0<r<a`）必须写为 `0 &lt; x &lt; l` 避免被浏览器误解析为 HTML 标签。
+- **SVG 配图与右栏边图防错**：原始笔记含配图时严禁省略；右栏边图 `.svg-figure--margin` 须直接放在 `<section class="lecture-section">` 或顶层列表项中（避开 `details`/`.knot`/`.split-note` 等容器），`viewBox` 宽度控制在 `210–260` 防止文字缩得过小；同页多张 SVG 若都使用箭头 `<marker>`，须为每张图的 `id` 加独立前缀（如 `fig1-arrow-thm`、`fig2-arrow-thm`）避免 DOM `id` 冲突。
 - **避免与 KaTeX 内部类名冲突**：KaTeX 渲染 `\bar`、`\hat`、`\tilde`、`\vec` 等重音符号时会生成 `.katex .accent`，必须在样式表中通过 `.katex .accent { font-weight: inherit; color: inherit; }` 隔离，防止行内强调类 `.accent` 误将带顶标变量染蓝加粗。
