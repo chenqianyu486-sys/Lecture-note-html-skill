@@ -126,13 +126,13 @@
 
 ### 5.3 轻量标注与双栏旁推
 - **行尾轻注 `.anno`**（可选 `--thm` / `--def` / `--eg` / `--warn` / `--block`）：放在公式或条件句末尾的小字括号说明（如`（波形）`、`（齐次边界）`）；短标注配 `.nowrap` 防止括号在行尾被拆散，较长标注或公式后直接用 `.anno--block` / `.line-break` 主动换行。
-- **并列内容分行与连续推导块级化**：标题与图注启用 `text-wrap: balance`，正文与大纲项启用 `text-wrap: pretty`；并列枚举（`1°`/`2°`、`1'`/`2'`、`①`/`②`、`(1)`/`(2)`、`（1）`/`（2）`）、多组定解条件与多问例题应拆为嵌套 `<ul class="outline">` 子项或使用 `<span class="line-break">` / 独立段落分行，保证层次清晰；连续大段公式推导、多步等式链、分段函数 `\begin{cases}`、矩阵/行列式与长积分/求和优先采用独占一行块级公式 `$$...$$`（多行对齐使用 `aligned`），并在 `.outline li` / `.answer-body` / `.split-note` / `.knot` 内统一使用紧凑上下间距 `0.7em 0`。
-- **星标提示 `.star-note`**（可选 `--thm` / `--warn`）：自动带 `※` 前缀的细左竖线提示块，用于关键记忆点、补充条件或边界情形。
+- **并列内容分行、长句拆分与连续推导块级化**：标题与图注启用 `text-wrap: balance`，正文与大纲项启用 `text-wrap: pretty`；并列枚举（`1°`/`2°`、`1'`/`2'`、`①`/`②`、`(1)`/`(2)`、`（1）`/`（2）`）、多组定解条件、多分号清单、多问例题以及估算可见长度 `>= 80` 字的密集句段，应主动拆为短 `<p>`、嵌套 `<ul class="outline">` 子项或 `<span class="line-break">` 分行；原稿明确列出的原始方程组、拆分方程组与分段函数 `\begin{cases}`、矩阵/行列式、多步推导链和长积分/求和均须忠实还原为独占一行块级公式 `$$...$$`（多行对齐使用 `aligned`），并在 `.outline li` / `.answer-body` / `.split-note` / `.knot` 内统一使用紧凑上下间距 `0.7em 0`。
+- **星标提示 `.star-note`**（可选 `--thm` / `--warn`）：自动带 `※` 前缀的细左竖线提示块，用于关键记忆点、补充条件或边界情形（须使用块级 `<div class="star-note">` 或 `<p class="star-note">`）。
 - **语义小标签 `.tag`**（默认青绿，可选 `--thm` / `--eg` / `--warn`）与 **柔和荧光下划线 `.hl`**（可选 `--thm` / `--def`）。
-- **左右双栏推演 `.split-note`（无冲突自动拓宽）**：左列放主推导步骤，右列 `.split-note-side` 放正交性依据、公式记忆口诀或 `※` 旁注，子列统一设 `min-width: 0` 防溢出。桌面端（`>= 960px`）下，非嵌套于 `.knot`/`.yourturn`/`.selftest`/`details`/`.note`/`.quoted`/`table` 且自身不含 `.sidenote` 的 `.split-note` 由按章节分桶的布局脚本检测本节边注纵向区间（含 `12px` 缓冲，读写分批、最多 4 轮单调收敛，并仅在宽度变化或 `details` 过渡结束后触发重排）：无边注冲突时自动附加 `.is-wide`，通过 `margin-inline-end: calc(-1 * (var(--col-gap) + var(--sidenote-width)))` 与 `grid-template-columns: minmax(0, 1fr) minmax(240px, calc(var(--sidenote-width) + 72px))`（`column-gap: var(--col-gap)`）拓宽至右边注栏右缘齐平；若存在冲突则自动退回主栏宽度；`< 960px` 自动移除 `.is-wide` 并退化为上下堆叠。
+- **左右双栏推演 `.split-note`（仅限「左主右辅」，无冲突自动拓宽）**：左列（直接用 `<div>`，禁止 `.split-note-main`）放主推导步骤，右列 `.split-note-side`（字号 `0.85rem`、浅灰文字）仅放正交性依据、公式记忆口诀或 `※` 旁注，子列统一设 `min-width: 0` 防溢出；**禁止将等权并列的核心方法、拆分方程组或等价解法放入 `.split-note-side`**（此类内容应改用主栏等权 `<ul class="outline">`）。桌面端（`>= 960px`）下，非嵌套于 `.knot`/`.yourturn`/`.selftest`/`details`/`.note`/`.quoted`/`table` 且自身不含 `.sidenote` 的 `.split-note` 由按章节分桶的布局脚本检测本节边注纵向区间（含 `12px` 缓冲，读写分批、最多 4 轮单调收敛，并仅在宽度变化或 `details` 过渡结束后触发重排）：无边注冲突时自动附加 `.is-wide`，通过 `margin-inline-end: calc(-1 * (var(--col-gap) + var(--sidenote-width)))` 与 `grid-template-columns: minmax(0, 1fr) minmax(240px, calc(var(--sidenote-width) + 72px))`（`column-gap: var(--col-gap)`）拓宽至右边注栏右缘齐平；若存在冲突则自动退回主栏宽度；`< 960px` 自动移除 `.is-wide` 并退化为上下堆叠。
 
 ### 5.4 内联 SVG 配图系统（正文与右侧栏）
-- **原图保真原则**：原始笔记（手写、OneNote、PDF、课件或 Markdown）中含有配图时，转为 HTML 后**必须补全对应配图**；须结合原图视觉结构与知识点上下文使用语义化内联 `<svg>` 重绘，确保数学/物理/逻辑关系准确、比例协调、字形与配色融入整页纸白体系。
+- **全量原图保真原则**：逐页核查原始笔记（手写、OneNote、PDF、课件或 Markdown）的**讲义、复习页及已精选作业/例题页**，凡含有配图处，转为 HTML 后**必须全部补全对应配图**；须结合原图视觉结构与知识点上下文使用语义化内联 `<svg>` 重绘，确保数学/物理/逻辑关系准确、比例协调、字形与配色融入整页纸白体系。作业题干附图紧跟题干 `<p>` 置于 `<details>` 外，解答附图放入 `.answer-body` 内（仅用主栏图或 `.svg-figure--compact`）。
 - **放置位置、画布尺寸与宽高上限**（`:root` 统一通过 `--svg-*` 变量与 `.svg-figure svg { display: block; max-inline-size: 100%; max-block-size: var(--svg-fig-max-h); block-size: auto; margin-inline: auto; }` 约束，避免配图过度占空间）：
   - **正文主栏图** `<figure class="svg-figure svg-figure--framed">`：居中于 `680px` 主栏，容器默认 `max-inline-size: min(100%, 560px)`、SVG `max-block-size: 220px`，适合宽幅图、多子图并排、复杂流程图、密集坐标曲线与综合受力/循环图（推荐 `viewBox` 宽度 `520–620`、高度 `<= 240`）；中等宽度单图（`viewBox` 宽度 `<= 420`）应附加 `.svg-figure--compact`（容器 `max-inline-size: 420px`），极少数超宽多列对照图可显式加 `.svg-figure--wide`（`100%`）。
   - **右侧栏边图** `<figure class="svg-figure svg-figure--margin svg-figure--framed">`：桌面端（`>= 960px`）自动锚定在 `235px` 右侧边注栏（`960px ~ 1219px` 为 `220px`），由按章节分桶的布局脚本通过自动插入的零高度 `.margin-anchor` 定位，与 `.sidenote` 统一按 DOM 顺序防碰撞堆叠（间距 `14px`）并触发冲突 `.split-note` 退回主栏宽度；窄屏（`< 960px`）、误嵌套静态回退与 `@media print` 均收紧为 `max-inline-size: min(100%, 240px)` 居中回流，不隐藏在折叠按钮后；SVG 统一受 `max-block-size: 160px` 约束。推荐 `viewBox` 宽度 `210–240`、高度尽量控制在 `<= 180`（保持近 `1:1` 清晰字号且不过度拉长右栏），且须直接置于 `.lecture-section` 或顶层列表项中（严禁嵌套在 `details`、`.knot`、`.yourturn`、`.selftest`、`.note`、`.quoted`、`table` 或 `.split-note` 内）。
@@ -141,7 +141,7 @@
 - **语义配色类（严禁硬编码色值）**：
   - 坐标与辅助：`.svg-axis`、`.svg-grid`、`.svg-curve-muted`（灰虚辅助线）
   - 曲线与矢量：`.svg-curve-thm`（蓝）、`.svg-curve-def`（青绿）、`.svg-curve-eg`（琥珀）、`.svg-curve-warn`（紫虚线）
-  - 区域与节点：`.svg-fill-thm`、`.svg-fill-def`、`.svg-fill-eg`、`.svg-fill-warn`、`.svg-node`（可配 `--def` / `--eg`）、`.svg-dot`
+  - 区域与节点：`.svg-fill-thm`、`.svg-fill-def`、`.svg-fill-eg`、`.svg-fill-warn`、`.svg-node`（修饰类仅限 `--def` / `--eg`，禁止臆造 `--thm`）、`.svg-dot`
   - 文字标注：`.svg-label`（可配 `--thm` / `--def` / `--eg` / `--warn`）、`.svg-label-muted`、`.svg-label-math`（衬线斜体数学符号）
 
 ## 6. 印刷与分享约束
@@ -149,3 +149,4 @@
 - `@media print` 自动隐藏目录、进度条、复制按钮、悬浮触发器与移动端顶栏，取消公式/表格/代码块遮罩，还原 `.lecture-section`（`contain: none`、归零右扩展外/内边距）与 `.split-note.is-wide`（`margin-inline-end: 0` 防止印刷右缘溢出），设置 `h1, h2, h3 { break-after: avoid }` 与 `.knot` / `.timeline-item` / `.svg-figure` / `.split-note` / `.note` / `.star-note` / `pre` / `figure` 防孤立断页。
 - `template.html` 与 `template-concise.html` 共享完全一致的超集 CSS 与脚本，任何组件均可在双模式下无损混用。
 - 禁止使用任何商业专有字体作为首选；禁止添加霓虹色、渐变背景线、大圆角厚阴影卡片。
+- **组件结构与类名强约束**：编号框 `.knot` 须按 `<section class="knot knot--thm|def|eg"><p><span class="knot-label">...</span><span class="knot-title">...</span><span class="knot-dot">.</span> ...</p></section>` 编写（禁止 `.knot-head` / `.knot-kind` / `.knot-body`）；边注 `.sidenote` 须完整包裹在 `.sidenote-wrap` 内配 `.sidenote-toggle` 与 `.sidenote-symbol`（禁止裸写或 `.sidenote--bang`）；证明 `.proof` 内使用 `<p>` 与末尾 `<span class="qed"></span>`；交付前对照样式表校验零未定义类名。
